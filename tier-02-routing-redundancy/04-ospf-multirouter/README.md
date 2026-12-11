@@ -187,4 +187,4 @@ The network returned to its original state — direct path to 2.2.2.2 restored, 
 [Project 03 — Inter-VLAN Routing](../../tier-01-foundation/03-intervlan-routing/) — Router-on-a-stick configuration that this project's routing concepts build on.
 
 ## Next Project
-Coming soon — Project 05: STP & Redundant Switching Lab
+[Project 05 — STP & Redundant Switching Lab](../05-stp-redundant-switching/) — Building Layer 2 redundancy and watching Spanning Tree prevent loops.
