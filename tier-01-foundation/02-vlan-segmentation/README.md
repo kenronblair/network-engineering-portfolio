@@ -1,3 +1,67 @@
+# 02 — VLAN Segmentation Lab
+
+## What I Built
+A three-switch topology that segments one LAN into three departments, Sales (VLAN 10), IT (VLAN 20) and Management (VLAN 30), using VLANs and 802.1Q trunks. Two access switches carry the Sales and IT users, and a third switch connects them and hosts the Management VLAN. This lab focuses purely on Layer 2 segmentation: no routing is configured, so devices can only reach others in the same VLAN. Project 03 builds on this exact topology by adding inter-VLAN routing.
+
+## Topology
+![Topology](02-vlan-segmentation.png)
+
+| Device | Role | Connections |
+|---|---|---|
+| SW1 | Access switch | Sales PCs on Fa0/2–Fa0/3, IT PCs on Fa0/4–Fa0/5, trunk to SW3 on Gig0/1 |
+| SW2 | Access switch | Sales PCs on Fa0/2–Fa0/3, IT PCs on Fa0/4–Fa0/5, trunk to SW3 on Gig0/1 |
+| SW3 | Central switch | Management PC on Fa0/1, trunks to SW1 and SW2 on Gig0/1–Gig0/2 |
+
+SW1 and SW2 are not directly connected. All traffic between them, including same-VLAN traffic, crosses the trunks through SW3.
+
+## VLAN Design
+
+| VLAN | Name | Switch Ports | Hosts |
+|---|---|---|---|
+| 10 | SALES | SW1 Fa0/2–Fa0/3, SW2 Fa0/2–Fa0/3 | PC0, PC1 (SW1), PC4, PC5 (SW2) |
+| 20 | IT | SW1 Fa0/4–Fa0/5, SW2 Fa0/4–Fa0/5 | PC2, PC3 (SW1), PC6, PC7 (SW2) |
+| 30 | MANAGEMENT | SW3 Fa0/1 | PC8 |
+
+The Management VLAN uses its own separate subnet from the data VLANs, keeping administrative traffic segmented from user traffic.
+
+## Key Configuration
+
+**Create and name the VLANs (on every switch):**
+```
+vlan 10
+ name SALES
+vlan 20
+ name IT
+vlan 30
+ name MANAGEMENT
+```
+
+**Access ports (SW1 and SW2):**
+```
+interface range FastEthernet0/2 - 3
+ switchport mode access
+ switchport access vlan 10
+!
+interface range FastEthernet0/4 - 5
+ switchport mode access
+ switchport access vlan 20
+```
+
+**Management access port (SW3):**
+```
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 30
+```
+
+**802.1Q trunks (SW1/SW2 Gig0/1, SW3 Gig0/1–Gig0/2):**
+```
+interface GigabitEthernet0/1
+ switchport mode trunk
+```
+
+---
+
 ## Verification & Testing
 
 ### show vlan brief output confirmed:
