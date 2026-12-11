@@ -8,9 +8,10 @@ A three-switch topology that segments one LAN into three departments, Sales (VLA
 
 | Device | Role | Connections |
 |---|---|---|
-| SW1 | Access switch | Sales PCs on Fa0/2–Fa0/3, IT PCs on Fa0/4–Fa0/5, trunk to SW3 on Gig0/1 |
-| SW2 | Access switch | Sales PCs on Fa0/2–Fa0/3, IT PCs on Fa0/4–Fa0/5, trunk to SW3 on Gig0/1 |
-| SW3 | Central switch | Management PC on Fa0/1, trunks to SW1 and SW2 on Gig0/1–Gig0/2 |
+| SW1 | Access switch | Sales PCs on Fa0/2–Fa0/3, IT PCs on Fa0/4–Fa0/5, R1 on Fa0/1, trunk to SW3 on Gig0/1 |
+| SW2 | Access switch | Sales PCs on Fa0/2–Fa0/3, IT PCs on Fa0/4–Fa0/5, R1 on Fa0/1, trunk to SW3 on Gig0/1 |
+| SW3 | Central switch | Management PC on Fa0/1, trunk to SW1 on Gig0/1, trunk to SW2 on Gig0/2 |
+| R1 | Carried over from Project 01 | Connected to SW1 and SW2 Fa0/1 (VLAN 1 access ports); not configured for inter-VLAN routing in this lab |
 
 SW1 and SW2 are not directly connected. All traffic between them, including same-VLAN traffic, crosses the trunks through SW3.
 
