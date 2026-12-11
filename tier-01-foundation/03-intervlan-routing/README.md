@@ -104,4 +104,4 @@ interface GigabitEthernet0/1
 [Project 02 — VLAN Segmentation](../02-vlan-segmentation/) — Three-switch trunked topology establishing VLANs 10, 20, and 30 prior to adding routing.
 
 ## Next Project
-Coming soon — Tier 2: Routing & Redundancy
+[Project 04 — OSPF Multi-Router Network](../../tier-02-routing-redundancy/04-ospf-multirouter/) — Moving from static, single-router designs to dynamic routing with OSPF.
