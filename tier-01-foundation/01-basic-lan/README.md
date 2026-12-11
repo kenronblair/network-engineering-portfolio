@@ -41,20 +41,16 @@ Two /27 subnets carved from 192.168.1.0/24 — one per department.
 ## Key Configuration
 
 ### Router R1 — Interface Configuration
-
+```
 enable
-
 configure terminal
 interface g0/0/0
-
-ip address 192.168.1.1 255.255.255.224
-
-no shutdown
+ ip address 192.168.1.1 255.255.255.224
+ no shutdown
 interface g0/0/1
-
-ip address 192.168.1.33 255.255.255.224
-
-no shutdown
+ ip address 192.168.1.33 255.255.255.224
+ no shutdown
+```
 
 ### Why no shutdown is required
 Cisco router interfaces are administratively down by default. 
@@ -109,12 +105,15 @@ and confirmed up/up status with show ip interface brief.
 | File | Description |
 |---|---|
 | README.md | This documentation file |
-| topology.png | Network topology diagram |
+| Topology.png | Network topology diagram |
 | 01-basic-lan.pkt | Cisco Packet Tracer lab file |
-| R1-config.txt | Router R1 running configuration |
+| R1_running-config.txt | Router R1 running configuration |
 
 ---
 
 ## Tools Used
 - Cisco Packet Tracer 8.x
 - GitHub for version control and documentation
+
+## Next Project
+[Project 02 — VLAN Segmentation Lab](../02-vlan-segmentation/) — Splitting the network into departments with VLANs and 802.1Q trunks.
