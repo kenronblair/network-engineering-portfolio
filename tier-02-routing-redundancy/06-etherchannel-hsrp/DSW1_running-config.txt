@@ -197,7 +197,6 @@ router ospf 1
  log-adjacency-changes
  passive-interface Vlan10
  passive-interface Vlan20
- passive-interface Vlan99
  network 10.10.0.0 0.0.255.255 area 0
  network 10.0.1.0 0.0.0.3 area 0
 !
