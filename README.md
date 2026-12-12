@@ -10,7 +10,7 @@ Seeking NOC, network support, and junior network engineering roles
 ## About This Portfolio
 Hands-on network engineering projects documenting my progression from foundational LAN design to operating, securing and automating an enterprise network. Every completed project includes a topology diagram, the lab file, full device configurations, verification results, and the real troubleshooting I worked through. Projects are written the way the work is done on the job: scenarios, design decisions, break/fix testing, incident reports and change plans.
 
-**Featured:** [Inter-VLAN Routing](tier-01-foundation/03-intervlan-routing/) (root-cause analysis of a VLAN/subnet mismatch) · [STP & Redundant Switching](tier-02-routing-redundancy/05-stp-redundant-switching/) (root bridge control, failover and BPDU Guard)
+**Featured:** [EtherChannel + HSRP](tier-02-routing-redundancy/06-etherchannel-hsrp/) (5 failover tests, an outage root-caused and fixed with HSRP tracking) · [Inter-VLAN Routing](tier-01-foundation/03-intervlan-routing/) (root-cause analysis of a VLAN/subnet mismatch) · [STP & Redundant Switching](tier-02-routing-redundancy/05-stp-redundant-switching/) (root bridge control, failover and BPDU Guard)
 
 ---
 
@@ -32,7 +32,7 @@ Hands-on network engineering projects documenting my progression from foundation
 |---|---|---|---|
 | 04 | [OSPF Multi-Router Network](tier-02-routing-redundancy/04-ospf-multirouter/) | OSPF, neighbor adjacency, reconvergence | ✅ Complete |
 | 05 | [STP & Redundant Switching Lab](tier-02-routing-redundancy/05-stp-redundant-switching/) | STP, root bridge election, PortFast, BPDU Guard | ✅ Complete |
-| 06 | EtherChannel + HSRP Gateway Redundancy | LACP, HSRP, failover testing | ⏳ Upcoming |
+| 06 | [EtherChannel + HSRP Gateway Redundancy](tier-02-routing-redundancy/06-etherchannel-hsrp/) | LACP, HSRP, Rapid PVST+, OSPF, failover testing, incident report | ✅ Complete |
 
 ### 🏢 KenronTech Corp — One Enterprise Network, Built, Operated and Automated
 > From Project 07 on, every project works on the same network: KenronTech Corp, a fictional company running on real Cisco IOS in Cisco Modeling Labs. It's designed and documented like production, changed through change requests, broken and fixed through incident tickets, monitored, and automated.
@@ -69,13 +69,14 @@ Hands-on network engineering projects documenting my progression from foundation
 ## Skills
 
 **Demonstrated in completed projects**
-- **Routing:** IPv4 subnetting, inter-subnet routing, router-on-a-stick, OSPF
-- **Switching:** VLANs, 802.1Q trunking, Spanning Tree (root bridge election, PortFast, BPDU Guard)
-- **Troubleshooting:** `show` command verification, `tracert`, MAC address table analysis, root-cause documentation
+- **Routing:** IPv4 subnetting, inter-subnet routing, router-on-a-stick, OSPF, Layer 3 switching
+- **Switching:** VLANs, 802.1Q trunking, Spanning Tree / Rapid PVST+ (root bridge election, PortFast, BPDU Guard), LACP EtherChannel
+- **Redundancy:** HSRP (priority, preempt, interface tracking), failover testing
+- **Troubleshooting:** `show` command verification, `tracert`, MAC address table analysis, root-cause analysis, incident reports and change requests
 - **Tools:** Cisco Packet Tracer, Git/GitHub
 
 **Covered by my CCNA, with projects in progress**
-- EtherChannel, HSRP, ACLs, NAT, DHCP, device hardening (SSH, port security), NTP, Syslog, SNMP, IPv6, wireless (WLC)
+- ACLs, NAT, DHCP, device hardening (SSH, port security), NTP, Syslog, SNMP, IPv6, wireless (WLC)
 
 **Currently learning**
 - Python network automation (Netmiko), Ansible, Cisco Modeling Labs
