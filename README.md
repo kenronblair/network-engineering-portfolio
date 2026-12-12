@@ -34,38 +34,35 @@ Hands-on network engineering projects documenting my progression from foundation
 | 05 | [STP & Redundant Switching Lab](tier-02-routing-redundancy/05-stp-redundant-switching/) | STP, root bridge election, PortFast, BPDU Guard | ✅ Complete |
 | 06 | EtherChannel + HSRP Gateway Redundancy | LACP, HSRP, failover testing | ⏳ Upcoming |
 
-### 🟡 Tier 3 — Security & Services
-> Securing devices and delivering core network services
+### 🏢 KenronTech Corp — One Enterprise Network, Built, Operated and Automated
+> From Project 07 on, every project works on the same network: KenronTech Corp, a fictional company running on real Cisco IOS in Cisco Modeling Labs. It's designed and documented like production, changed through change requests, broken and fixed through incident tickets, monitored, and automated.
 
+**Build it**
 | # | Project | Topics Covered | Status |
 |---|---|---|---|
-| 07 | ACL Security Policy | Standard and extended ACLs, placement, verification | ⏳ Upcoming |
-| 08 | Device Hardening Baseline | SSH, local AAA, port security, DHCP snooping, DAI | ⏳ Upcoming |
-| 09 | Core Network Services | DHCP relay, NAT/PAT, NTP, Syslog, SNMP | ⏳ Upcoming |
+| 07 | Core Network Build | HLD/LLD design docs, IP plan, VLANs, HSRP, OSPF, NAT to the internet | ⏳ Upcoming |
+| 08 | Security Hardening | Extended ACLs, SSH-only access, local AAA, port security, DHCP snooping (via change requests) | ⏳ Upcoming |
+| 09 | Network Services | DHCP, DNS, NTP, Syslog, SNMP (via change requests) | ⏳ Upcoming |
 
-### 🟠 Tier 4 — Real IOS & Operations (Cisco Modeling Labs)
-> Production-style scenarios on real Cisco IOS
-
+**Operate it**
 | # | Project | Topics Covered | Status |
 |---|---|---|---|
-| 10 | Dual-ISP BGP Edge with OSPF Core | eBGP, internet failover, default-route origination | ⏳ Upcoming |
-| 11 | ASAv Firewall + Site-to-Site IPsec VPN | Firewall policy, NAT, IPsec | ⏳ Upcoming |
-| 12 | NOC Troubleshooting Casebook | Incident reports, structured troubleshooting, root cause | ⏳ Upcoming |
+| 10 | NOC Troubleshooting Casebook | 10 incidents with tickets, structured troubleshooting, root cause and prevention | ⏳ Upcoming |
+| 11 | `noc-monitoring-stack` | Zabbix/LibreNMS, Grafana dashboards, SNMP, syslog, alerting | ⏳ Upcoming |
 
-### 🟣 Operations & Automation (separate repositories)
+**Automate it**
 | # | Project | Topics Covered | Status |
 |---|---|---|---|
-| 13 | `noc-monitoring-stack` | Docker, Linux, SNMP, syslog, Grafana dashboards, alerting | ⏳ Upcoming |
-| 14 | `netops-toolkit` | Python (Netmiko, Nornir), Ansible, config backups, compliance checks | ⏳ Upcoming |
-| 15 | `network-ci-pipeline` | Git workflow, GitHub Actions, Batfish pre-change validation | ⏳ Upcoming |
+| 12 | `netops-toolkit` | Python (Netmiko), config backups to Git, compliance checks, Ansible deployments | ⏳ Upcoming |
 
-### ☁️ Tier 5 — Cloud Networking
+### 🚀 Expansion
 | # | Project | Topics Covered | Status |
 |---|---|---|---|
-| 16 | AWS VPC with Terraform | VPC design, subnets, routing, security groups, Terraform | ⏳ Upcoming |
-
-### 🏢 Capstone — KenronTech Corp Hybrid Enterprise Network
-A documented hybrid enterprise network combining every tier: campus redundancy, a dual-ISP edge, firewall and VPN, cloud connectivity, monitoring, a NetBox source of truth, Ansible deployment and CI validation, delivered with HLD/LLD design documents, change plans and runbooks. ⏳ Upcoming
+| 13 | Dual-ISP BGP Edge | eBGP, internet failover, default-route origination | ⏳ Upcoming |
+| 14 | Firewall + Site-to-Site VPN | ASAv policy, NAT, IPsec | ⏳ Upcoming |
+| 15 | `network-ci-pipeline` | GitHub Actions, Batfish pre-change validation | ⏳ Upcoming |
+| 16 | AWS VPC with Terraform | VPC design, routing, security groups, infrastructure as code | ⏳ Upcoming |
+| 17 | AI-Assisted Incident Triage | Draft tickets from show output and syslog, with redaction and human review | ⏳ Upcoming |
 
 ---
 
