@@ -151,4 +151,4 @@ Err-disabled ports do not self-recover — manual intervention is required, whic
 [Project 04 — OSPF Multi-Router Network](../04-ospf-multirouter/) — Dynamic routing with OSPF that this lab's redundancy concepts complement.
 
 ## Next Project
-Coming soon — Project 06: EtherChannel Aggregation Lab
+[Project 06 — EtherChannel + HSRP Gateway Redundancy](../06-etherchannel-hsrp/): builds on STP with bundled uplinks and gateway redundancy.
