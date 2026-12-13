@@ -40,7 +40,7 @@ Hands-on network engineering projects documenting my progression from foundation
 **Build it**
 | # | Project | Topics Covered | Status |
 |---|---|---|---|
-| 07 | Core Network Build | HLD/LLD design docs, IP plan, VLANs, HSRP, OSPF, NAT to the internet | ⏳ Upcoming |
+| 07 | [Core Network Build](kenrontech-corp/) | HLD/LLD design docs, IP plan, VLANs, HSRP, OSPF, NAT to the internet | 🔨 In progress (design complete) |
 | 08 | Security Hardening | Extended ACLs, SSH-only access, local AAA, port security, DHCP snooping (via change requests) | ⏳ Upcoming |
 | 09 | Network Services | DHCP, DNS, NTP, Syslog, SNMP (via change requests) | ⏳ Upcoming |
 
