@@ -1,7 +1,7 @@
 # Network Engineering Portfolio
 
 **Kenron Blair** · Queens, NY · Open to relocation · [LinkedIn](https://linkedin.com/in/kenron-blair-b919591b3)  
-Cisco CCNA · CompTIA Security+ · CompTIA Network+ · B.S. Computer Science & Cybersecurity, Hofstra University
+[Cisco CCNA](https://www.credly.com/badges/e18f4d80-1972-4159-b8fa-623b25a08762) · [CompTIA Security+](https://www.credly.com/badges/281b98b9-86cf-44bd-8f19-85575d82c9e9) · [CompTIA Network+](https://www.credly.com/badges/5ac81dd3-da33-4bed-a996-31e0608528a2) · B.S. Computer Science & Cybersecurity, Hofstra University
 
 I'm seeking NOC, network support and junior network engineering roles. These six Packet Tracer labs document how I design networks, test failure scenarios and troubleshoot connectivity problems.
 
@@ -94,9 +94,9 @@ Templates used across this portfolio live in [`docs/templates/`](docs/templates/
 ## Certifications
 | Certification | Issuer | Status |
 |---|---|---|
-| Cisco Certified Network Associate (CCNA) | Cisco | ✅ Certified (Dec 2026) |
-| CompTIA Security+ | CompTIA | ✅ Certified |
-| CompTIA Network+ | CompTIA | ✅ Certified |
+| [Cisco Certified Network Associate (CCNA)](https://www.credly.com/badges/e18f4d80-1972-4159-b8fa-623b25a08762) | Cisco | ✅ Certified (Dec 2026) |
+| [CompTIA Security+](https://www.credly.com/badges/281b98b9-86cf-44bd-8f19-85575d82c9e9) | CompTIA | ✅ Certified |
+| [CompTIA Network+](https://www.credly.com/badges/5ac81dd3-da33-4bed-a996-31e0608528a2) | CompTIA | ✅ Certified |
 
 ---
 
