@@ -2,7 +2,9 @@
 
 > **At a glance:** A two-tier campus network (distribution + access) in Packet Tracer, built so that one failed cable, one failed uplink or one failed gateway doesn't take users offline.
 > **Tech:** LACP EtherChannel · HSRPv2 · Rapid PVST+ · OSPF · 802.1Q trunking · Layer 3 switching
-> **Result:** Users lost 0–1 pings in every failover test. One failure (losing a gateway's uplink) caused a Sales outage, which I root-caused and fixed with HSRP interface tracking and a backup OSPF path.
+> **Results:** I tested five failure scenarios. During the upstream outage, 30 of 48 pings from the Sales PC failed (62.5%). I restored connectivity with HSRP interface tracking and a backup OSPF path. Test 3 produced conflicting simulator results, detailed below.
+>
+> [Incident report](incident-report-uplink-blackhole.md) · [Change and rollback plan](change-request-hsrp-tracking.md)
 
 ## Scenario
 A single uplink failure took the Sales department offline for 40 minutes. The office core needed to be redesigned so that losing one cable, one uplink or one gateway switch doesn't stop users from reaching the internet.
@@ -123,7 +125,7 @@ Every test was run with a continuous ping (`ping -t 203.0.113.1`) from PC1.
 |---|---|---|---|---|
 | 1 | One EtherChannel member cable deleted (DSW1–ASW1) | 0 of 108 | LACP | ✅ Bundle stayed up on the remaining link, no STP change |
 | 2 | Whole uplink shut (DSW1 Po11) | 1 of 37 | Rapid PVST+ | ✅ ASW1's root port moved to Po2 (via DSW2), root cost 12 → 24 |
-| 3 | Gateway SVI shut (DSW1 VLAN 10) | 1 of 45 | HSRP | ✅ DSW2 took over Active for group 10 |
+| 3 | Gateway SVI shut (DSW1 VLAN 10) | 1 of 45 | HSRP | Inconclusive in Packet Tracer. DSW2 reported Active, but DSW1 also reported Active and PC1’s trace still used DSW1. |
 | 4 | DSW1 uplink to R1 shut | 30 of 48 before the fix | HSRP tracking + OSPF | ❌ → ✅ Sales outage, root-caused and fixed (below) |
 | 5 | Both ends of an LACP bundle set to passive | — | Config fix | ✅ Bundle never formed; diagnosed and fixed |
 
