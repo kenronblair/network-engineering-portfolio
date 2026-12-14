@@ -27,13 +27,15 @@ All six subnets fit inside **10.10.0.0/23** (10.10.0.0 to 10.10.1.255), so one r
 
 ## Loopbacks
 
+EDGE-01 and both IOSvL2 cores use Loopback0 for OSPF router IDs. Both IOL-L2 access switches use their VLAN 99 management addresses. Their /32 entries below are reservations only.
+
 | Device | Loopback0 |
 |---|---|
 | KT-HQ-EDGE-01 | 10.10.254.1/32 |
 | KT-HQ-CSW-01 | 10.10.254.11/32 |
 | KT-HQ-CSW-02 | 10.10.254.12/32 |
-| KT-HQ-ASW-01 | 10.10.254.21/32 |
-| KT-HQ-ASW-02 | 10.10.254.22/32 |
+| KT-HQ-ASW-01 | 10.10.254.21/32 (reserved) |
+| KT-HQ-ASW-02 | 10.10.254.22/32 (reserved) |
 
 **Loopback rule:** 10.10.254.0/24 is reserved for loopbacks. The last octet shows the role: 1 = edge, 1x = core switches, 2x = access switches.
 
