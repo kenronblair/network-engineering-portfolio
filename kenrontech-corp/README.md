@@ -115,8 +115,16 @@ These are candidates for future change requests. Project 07 retains the existing
 | Slot | Device | CML image |
 |---|---|---|
 | Network 1 | Edge router | IOL |
-| Network 2 to 3 | Core switches (Layer 3) | IOL-L2 |
+| Network 2 to 3 | Core switches (Layer 3) | IOSvL2 |
 | Network 4 to 5 | Access switches | IOL-L2 |
 | Auxiliary 1 to 4 | One user PC each for Sales, Engineering, HR & Finance and Guest | Alpine |
 | Auxiliary 5 | Server for later projects | Alpine or Ubuntu |
 | Free | Internet uplink | External Connector |
+
+### Why I switched the core switches to IOSvL2
+
+Requirement 4 calls for the standby gateway to take over when the active core loses its direct uplink to EDGE-01. During the Phase A2 feature test, the IOL-L2 image I tested accepted only a tracking object number in the HSRP command, but lacked the `track` command needed to create that object.
+
+I moved CSW-01 and CSW-02 to IOSvL2 and repeated the two-switch test on VLAN 99. With CSW-01’s Gi0/0 disconnected, tracking object 1 reported Down. The 20-point decrement lowered CSW-01’s HSRP priority from 110 to 90. With preemption enabled, CSW-02 became Active at priority 100.
+
+This confirmed direct uplink tracking in the two-switch test. Phase F will test recovery across the full topology. I kept both access switches on IOL-L2 because it uses less RAM and supports the access-layer features planned for Project 08.
