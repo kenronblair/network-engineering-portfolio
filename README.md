@@ -55,34 +55,27 @@ I'm seeking NOC, network support and junior network engineering roles. These six
 
 I'm building a simulated enterprise network in Cisco Modeling Labs. Project 07 covers the high-level and detailed designs, IP plan, VLANs, HSRP, OSPF and internet access through NAT. I'll use the same environment for change requests, incident response and automation.
 
+## Project roadmap
+
+[KenronTech roadmap and planned deliverables](kenrontech-corp/README.md#roadmap)
+
 <details>
-<summary>Planned work · Projects 08–17</summary>
+<summary>Planned work · Projects 08–19 in execution order</summary>
 
-**Build it**
-| # | Project | Topics Covered | Status |
-|---|---|---|---|
-| 08 | Security Hardening | Extended ACLs, SSH-only access, local AAA, port security, DHCP snooping (via change requests) | ⏳ Upcoming |
-| 09 | Network Services | DHCP, DNS, NTP, Syslog, SNMP (via change requests) | ⏳ Upcoming |
-
-**Operate it**
-| # | Project | Topics Covered | Status |
-|---|---|---|---|
-| 10 | NOC Troubleshooting Casebook | 10 incidents with tickets, structured troubleshooting, root cause and prevention | ⏳ Upcoming |
-| 11 | `noc-monitoring-stack` | Zabbix/LibreNMS, Grafana dashboards, SNMP, syslog, alerting | ⏳ Upcoming |
-
-**Automate it**
-| # | Project | Topics Covered | Status |
-|---|---|---|---|
-| 12 | `netops-toolkit` | Python (Netmiko), config backups to Git, compliance checks, Ansible deployments | ⏳ Upcoming |
-
-### 🚀 Expansion
-| # | Project | Topics Covered | Status |
-|---|---|---|---|
-| 13 | Dual-ISP BGP Edge | eBGP, internet failover, default-route origination | ⏳ Upcoming |
-| 14 | Firewall + Site-to-Site VPN | ASAv policy, NAT, IPsec | ⏳ Upcoming |
-| 15 | `network-ci-pipeline` | GitHub Actions, Batfish pre-change validation | ⏳ Upcoming |
-| 16 | AWS VPC with Terraform | VPC design, routing, security groups, infrastructure as code | ⏳ Upcoming |
-| 17 | AI-Assisted Incident Triage | Draft tickets from show output and syslog, with redaction and human review | ⏳ Upcoming |
+| ID | Project | Focus |
+|---|---|---|
+| 08 | Security Hardening | Access policy and rollback |
+| 09 | Network Services and Linux Administration | Ubuntu operations and recovery |
+| 12 | Network Automation Toolkit | Python, Netmiko and Ansible |
+| 11 | Network Monitoring Stack | Alert quality and recovery metrics |
+| 10 | NOC Troubleshooting Casebook | Ten incidents and packet analysis |
+| 13 | Dual-ISP BGP Edge | IPv4 and IPv6 routing policy |
+| 15 | Network CI Pipeline | Automated pre-change validation |
+| 16 | AWS VPC with Terraform | Cloud routing and infrastructure as code |
+| 14 | Firewall and Site-to-Site VPN | Branch connectivity |
+| 17 | AI-Assisted Incident Triage | Human-reviewed incident drafts |
+| 18 | Data Center Leaf-Spine Architecture | Clos fabric and east-west traffic |
+| 19 | Multi-Vendor Network Automation | Cross-platform validation |
 
 </details>
 
