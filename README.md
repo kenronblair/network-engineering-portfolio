@@ -3,12 +3,13 @@
 **Kenron Blair** · Queens, NY · Open to relocation · [LinkedIn](https://linkedin.com/in/kenron-blair-b919591b3)  
 [Cisco CCNA](https://www.credly.com/badges/e18f4d80-1972-4159-b8fa-623b25a08762) · [CompTIA Security+](https://www.credly.com/badges/281b98b9-86cf-44bd-8f19-85575d82c9e9) · [CompTIA Network+](https://www.credly.com/badges/5ac81dd3-da33-4bed-a996-31e0608528a2) · B.S. Computer Science & Cybersecurity, Hofstra University
 
-I'm seeking NOC, network support and junior network engineering roles. These six Packet Tracer labs document how I design networks, test failure scenarios and troubleshoot connectivity problems.
+I'm seeking NOC, network support and junior network engineering roles. Six Packet Tracer labs and one Cisco Modeling Labs build document how I design networks, test failure scenarios and troubleshoot connectivity problems.
 
 ## Featured projects
 
 | Project | What I tested |
 | --- | --- |
+| [KenronTech core network (CML)](kenrontech-corp/07-core-network-build/) | Ran seven failover tests on Cisco IOS in CML. Losing a whole core switch cost 11 pings, but one dead bundle member cost 82 because LACP held it until its 90 s timeout. |
 | [EtherChannel and HSRP](tier-02-routing-redundancy/06-etherchannel-hsrp/) | Tested five failure scenarios. When Sales lost internet access but IT stayed online, I traced the outage to an active gateway that had lost its upstream route. |
 | [OSPF routing](tier-02-routing-redundancy/04-ospf-multirouter/) | Verified two equal-cost paths across a four-router ring, then tested how routing changed when a link failed and recovered. |
 | [Inter-VLAN routing](tier-01-foundation/03-intervlan-routing/) | Traced a connectivity problem to a mismatch between VLAN membership and IP subnet assignment. |
@@ -23,11 +24,11 @@ I'm seeking NOC, network support and junior network engineering roles. These six
 
 ## Demonstrated skills
 
-- **Routing:** IPv4 subnetting, inter-subnet routing, router-on-a-stick, OSPF, Layer 3 switching
+- **Routing:** IPv4 subnetting, inter-subnet routing, router-on-a-stick, OSPF (`default-information originate`), Layer 3 switching, NAT/PAT
 - **Switching:** VLANs, 802.1Q trunking, Spanning Tree / Rapid PVST+ (root bridge election, PortFast, BPDU Guard), LACP EtherChannel
-- **Redundancy:** HSRP (priority, preempt, interface tracking), failover testing
+- **Redundancy:** HSRP (priority, preempt, interface tracking with object tracking), failover testing
 - **Troubleshooting:** `show` command verification, `tracert`, MAC address table analysis, root-cause analysis, incident reports and change requests
-- **Tools:** Cisco Packet Tracer, Git/GitHub
+- **Tools:** Cisco Packet Tracer, Cisco Modeling Labs (CML), Git/GitHub
 
 ## Completed labs
 
@@ -51,9 +52,9 @@ I'm seeking NOC, network support and junior network engineering roles. These six
 
 ## Current project · [KenronTech Corp](kenrontech-corp/)
 
-**Design complete · Core implementation in progress**
+**Core build and failover testing complete · Lab export pending**
 
-I'm building a simulated enterprise network in Cisco Modeling Labs. Project 07 covers the high-level and detailed designs, IP plan, VLANs, HSRP, OSPF and internet access through NAT. I'll use the same environment for change requests, incident response and automation.
+I built the core of a simulated enterprise network in Cisco Modeling Labs: two IOSvL2 core switches sharing HSRP gateways, OSPF, and internet access through PAT on one edge router. In [Project 07](kenrontech-corp/07-core-network-build/), all 20 reachability tests from five hosts in five VLANs passed, and gateway, uplink and whole-core failures cost 0 to 11 pings. I'm adding the lab export and running configs next. I'll use the same environment for change requests, incident response and automation.
 
 ## Project roadmap
 

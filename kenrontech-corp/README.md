@@ -8,9 +8,9 @@ KenronTech Corp is a fictional 130-person IT services company with one headquart
 
 | # | Project | Status |
 |---|---|---|
-| 07 | Core Network Build | 🔨 In progress (design complete, Phase C underway) |
+| 07 | [Core Network Build](07-core-network-build/) | 🔨 Build and failover testing complete; lab export pending |
 
-**Project 07 verification plan.** Repeat the existing failover tests, compare predictions with measured recovery times, save before-and-after routing tables and explain any asymmetric paths. Check that the sanitized CML export imports into a fresh lab.
+**Project 07 results.** Phase F broke one bundle member, a whole access uplink, a VLAN gateway, a core uplink, a whole core and the ISP link, then tested recovery, while SALES-PC-01 pinged 8.8.8.8 about once per second. The worst result was T1, with 82 of 173 pings lost. IOL ports stay up when the far end shuts, so LACP held the dead member until its 90 s slow timeout. Losing CSW-01's uplink (T4) cost 3 pings, losing the whole core (T5) cost 11 because of the 10 s HSRP hold time, and recovery (T7) lost 0. Full results are in [failover-tests.md](07-core-network-build/failover-tests.md). The CML export, running configs and topology screenshot aren't in the repo yet, and I still need to check that the export imports into a fresh lab.
 
 ## Roadmap
 
@@ -87,7 +87,7 @@ The two access switches and sample hosts represent traffic paths in CML. A physi
 
 ## Design review
 
-This review maps the 14 requirements to the planned design. Phase F will test recovery from campus failures. The edge router and ISP link remain single points of failure.
+This review maps the 14 requirements to the planned design. Phase F tested recovery from campus failures, and the results are in [failover-tests.md](07-core-network-build/failover-tests.md). The edge router and ISP link remain single points of failure.
 
 | # | Requirement | Design approach |
 |---|---|---|
@@ -143,4 +143,4 @@ Requirement 4 calls for the standby gateway to take over when the active core lo
 
 I moved CSW-01 and CSW-02 to IOSvL2 and repeated the two-switch test on VLAN 99. With CSW-01’s Gi0/0 disconnected, tracking object 1 reported Down. The 20-point decrement lowered CSW-01’s HSRP priority from 110 to 90. With preemption enabled, CSW-02 became Active at priority 100.
 
-This confirmed direct uplink tracking in the two-switch test. Phase F will test recovery across the full topology. I kept both access switches on IOL-L2 because it uses less RAM and supports the access-layer features planned for Project 08.
+This confirmed direct uplink tracking in the two-switch test. Phase F tested it across the full topology in T4: track 1 dropped CSW-01 to 90, and CSW-02 took VLANs 10, 20 and 99 with 3 pings lost. I kept both access switches on IOL-L2 because it uses less RAM and supports the access-layer features planned for Project 08.

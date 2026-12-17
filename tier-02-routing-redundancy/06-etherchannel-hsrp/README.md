@@ -200,4 +200,4 @@ Full write-ups: [Incident report](incident-report-uplink-blackhole.md) · [Chang
 [Project 05 — STP & Redundant Switching Lab](../05-stp-redundant-switching/)
 
 ## Next Project
-Coming soon — Project 07: KenronTech Corp Core Network Build (Cisco Modeling Labs)
+[Project 07: KenronTech Corp Core Network Build](../../kenrontech-corp/07-core-network-build/)
