@@ -2,7 +2,7 @@
 
 > **At a glance:** The core network for KenronTech Corp, built on Cisco IOS images in Cisco Modeling Labs (CML-Free 2.11). Two Layer 3 core switches share every user gateway. Losing one cable, uplink bundle, core uplink or core switch doesn't cut users off from the internet.
 > **Tech:** LACP EtherChannel · HSRPv2 with object tracking · Rapid PVST+ · OSPF area 0 · DHCP client and PAT on the edge · 802.1Q trunking · Alpine Linux hosts
-> **Results:** Phases A to F passed between Dec 13 and Dec 17, 2026. All 20 reachability tests from five hosts in five VLANs got 4/4 replies. Gateway, uplink and whole-core failures cost 0 to 11 lost pings at about one ping per second. The worst result was 82 lost pings when one LACP member failed silently, explained below.
+> **Results:** Phases A to G passed between Dec 13 and Dec 17, 2026. All 20 reachability tests from five hosts in five VLANs got 4/4 replies. Gateway, uplink and whole-core failures cost 0 to 11 lost pings at about one ping per second. The worst result was 82 lost pings when one LACP member failed silently, explained below.
 >
 > [Build notes](build-notes.md) · [Failover tests](failover-tests.md)
 
@@ -189,7 +189,7 @@ Internal round trips were about 2 to 5 ms and internet round trips about 13 to 2
 
 Traceroute shows the gateway split. SALES-PC-01's first hop was 10.10.0.130 (CSW-01), then 10.10.255.1. HR-PC-01's first hop was 10.10.1.67 (CSW-02), then 10.10.255.5. Each first hop is the real SVI address of that VLAN's HSRP Active core. A router sends time exceeded from its own interface address, so traceroute never shows the VIP.
 
-I exported the lab from CML on Dec 17 as [kenrontech-core.yaml](kenrontech-core.yaml). I haven't tested importing it into a fresh CML lab yet.
+I exported the lab from CML on Dec 17 as [kenrontech-core.yaml](kenrontech-core.yaml). On Dec 17 I imported it into a fresh CML lab, and it worked.
 
 ## Failover testing
 During every test, SALES-PC-01 ran a continuous ping to 8.8.8.8 at about one ping per second, so lost pings roughly equal seconds of outage. I restored the baseline before each next test and ran them in the order T1, T2, T3, T4, T5, T7, T6.
