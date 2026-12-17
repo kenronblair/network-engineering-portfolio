@@ -60,21 +60,23 @@ I built the core of a simulated enterprise network in Cisco Modeling Labs: two I
 
 [KenronTech roadmap and planned deliverables](kenrontech-corp/README.md#roadmap)
 
+Start with guest isolation (08) and a Python inventory check (12). After cloud deployment, extend incident triage (17) with a read-only AI assistant and test its permissions and accuracy before considering any automated actions.
+
 <details>
-<summary>Planned work · Projects 08–19 in execution order</summary>
+<summary>Planned work in execution order</summary>
 
 | ID | Project | Focus |
 |---|---|---|
 | 08 | Security Hardening | Access policy and rollback |
-| 09 | Network Services and Linux Administration | Ubuntu operations and recovery |
 | 12 | Network Automation Toolkit | Python, Netmiko and Ansible |
+| 09 | Network Services and Linux Administration | Ubuntu operations and recovery |
 | 11 | Network Monitoring Stack | Alert quality and recovery metrics |
-| 10 | NOC Troubleshooting Casebook | Ten incidents and packet analysis |
-| 13 | Dual-ISP BGP Edge | IPv4 and IPv6 routing policy |
 | 15 | Network CI Pipeline | Automated pre-change validation |
 | 16 | AWS VPC with Terraform | Cloud routing and infrastructure as code |
-| 14 | Firewall and Site-to-Site VPN | Branch connectivity |
 | 17 | AI-Assisted Incident Triage | Human-reviewed incident drafts |
+| 10 | NOC Troubleshooting Casebook | Ten incidents and packet analysis |
+| 13 | Dual-ISP BGP Edge | IPv4 and IPv6 routing policy |
+| 14 | Firewall and Site-to-Site VPN | Branch connectivity |
 | 18 | Data Center Leaf-Spine Architecture | Clos fabric and east-west traffic |
 | 19 | Multi-Vendor Network Automation | Cross-platform validation |
 
