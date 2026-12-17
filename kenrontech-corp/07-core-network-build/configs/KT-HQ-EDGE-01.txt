@@ -1,0 +1,175 @@
+Building configuration...
+
+Current configuration : 2279 bytes
+!
+! Last configuration change at 20:01:10 UTC Thu Dec 17 2026
+!
+version 26.2
+service timestamps debug datetime msec year
+service timestamps log datetime msec year
+!
+hostname KT-HQ-EDGE-01
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no logging console
+no aaa new-model
+!
+!
+!
+!
+ip cef
+!
+!
+!
+!
+!
+!
+!
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+memory free low-watermark processor 79351
+!
+!
+spanning-tree mode rapid-pvst
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.10.254.1 255.255.255.255
+!
+interface Ethernet0/0
+ description TO-KT-HQ-CSW-01-Gi0/0
+ ip address 10.10.255.1 255.255.255.252
+ ip nat inside
+!
+interface Ethernet0/1
+ description TO-KT-HQ-CSW-02-Gi0/0
+ ip address 10.10.255.5 255.255.255.252
+ ip nat inside
+!
+interface Ethernet0/2
+ description TO-INTERNET
+ ip address dhcp
+ ip nat outside
+ no cdp enable
+!
+interface Ethernet0/3
+ description UNUSED
+ no ip address
+ shutdown
+!
+interface Serial1/0
+ description UNUSED
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/1
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/2
+ description UNUSED
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+interface Serial1/3
+ description UNUSED
+ no ip address
+ shutdown
+ serial restart-delay 0
+!
+router ospf 1
+ router-id 10.10.254.1
+ passive-interface default
+ no passive-interface Ethernet0/0
+ no passive-interface Ethernet0/1
+ network 10.10.0.0 0.0.255.255 area 0
+ default-information originate
+!
+ip forward-protocol nd
+ip forward-protocol udp
+ip forward-protocol udp tftp
+!
+ip telnet tos C0
+ip telnet comport enable
+ip telnet comport flow level 16
+ip telnet comport receive window 4128
+ip telnet comport disconnect delay 0
+!
+ip ftp passive
+no ip http server
+ip http secure-server
+ip tftp arp-glean
+ip tftp blocksize 512
+ip nat inside source list NAT-INSIDE interface Ethernet0/2 overload
+ip ssh bulk-mode 131072
+ip ssh stricthostkeycheck accept-new
+!
+ip access-list standard NAT-INSIDE
+ 10 permit 10.10.0.0 0.0.255.255
+ip rcmd domain-lookup
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ activation-character 13
+ logging synchronous
+line aux 0
+ activation-character 13
+line vty 0 4
+ exec-timeout 0 0
+ activation-character 13
+ login
+ transport input ssh
+!
+!
+!
+!
+end

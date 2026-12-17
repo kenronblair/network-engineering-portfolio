@@ -1,0 +1,1599 @@
+annotations: []
+smart_annotations: []
+nodes:
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 2279 bytes
+          !
+          ! Last configuration change at 20:01:10 UTC Thu Dec 17 2026
+          !
+          version 26.2
+          service timestamps debug datetime msec year
+          service timestamps log datetime msec year
+          !
+          hostname KT-HQ-EDGE-01
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          no aaa new-model
+          !
+          !
+          !
+          !
+          ip cef
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          login on-success log
+          no ipv6 cef
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          memory free low-watermark processor 79351
+          !
+          !
+          spanning-tree mode rapid-pvst
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 10.10.254.1 255.255.255.255
+          !
+          interface Ethernet0/0
+           description TO-KT-HQ-CSW-01-Gi0/0
+           ip address 10.10.255.1 255.255.255.252
+           ip nat inside
+          !
+          interface Ethernet0/1
+           description TO-KT-HQ-CSW-02-Gi0/0
+           ip address 10.10.255.5 255.255.255.252
+           ip nat inside
+          !
+          interface Ethernet0/2
+           description TO-INTERNET
+           ip address dhcp
+           ip nat outside
+           no cdp enable
+          !
+          interface Ethernet0/3
+           description UNUSED
+           no ip address
+           shutdown
+          !
+          interface Serial1/0
+           description UNUSED
+           no ip address
+           shutdown
+           serial restart-delay 0
+          !
+          interface Serial1/1
+           no ip address
+           shutdown
+           serial restart-delay 0
+          !
+          interface Serial1/2
+           description UNUSED
+           no ip address
+           shutdown
+           serial restart-delay 0
+          !
+          interface Serial1/3
+           description UNUSED
+           no ip address
+           shutdown
+           serial restart-delay 0
+          !
+          router ospf 1
+           router-id 10.10.254.1
+           passive-interface default
+           no passive-interface Ethernet0/0
+           no passive-interface Ethernet0/1
+           network 10.10.0.0 0.0.255.255 area 0
+           default-information originate
+          !
+          ip forward-protocol nd
+          ip forward-protocol udp
+          ip forward-protocol udp tftp
+          !
+          ip telnet tos C0
+          ip telnet comport enable
+          ip telnet comport flow level 16
+          ip telnet comport receive window 4128
+          ip telnet comport disconnect delay 0
+          !
+          ip ftp passive
+          no ip http server
+          ip http secure-server
+          ip tftp arp-glean
+          ip tftp blocksize 512
+          ip nat inside source list NAT-INSIDE interface Ethernet0/2 overload
+          ip ssh bulk-mode 131072
+          ip ssh stricthostkeycheck accept-new
+          !
+          ip access-list standard NAT-INSIDE
+           10 permit 10.10.0.0 0.0.255.255
+          ip rcmd domain-lookup
+          no logging btrace
+          !
+          !
+          !
+          control-plane
+          !
+          !
+          !
+          line con 0
+           exec-timeout 0 0
+           activation-character 13
+           logging synchronous
+          line aux 0
+           activation-character 13
+          line vty 0 4
+           exec-timeout 0 0
+           activation-character 13
+           login
+           transport input ssh
+          !
+          !
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n0
+    image_definition: null
+    label: KT-HQ-EDGE-01
+    node_definition: iol-xe-serial-4eth
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: -760
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Serial1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Serial1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Serial1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Serial1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6177 bytes\n\
+          !\n! Last configuration change at 20:01:10 UTC Thu Dec 17 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname KT-HQ-ASW-01\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nno logging console\nno aaa new-model\n!\n!\n!\nno\
+          \ ip routing\n!\nno ip cef\n!\n!\n!\n!\n!\n!\n!\nip audit notify log\nip\
+          \ audit po max-events 100\nno ip domain lookup\nlogin on-success log\nno\
+          \ ipv6 cef\n!\n!\n!\n!\n!\n!\n!\nvtp mode transparent\n!\ncrypto pki trustpoint\
+          \ TP-self-signed-2039815\n enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-2039815\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-2039815\n hash sha512\n\
+          !\n!\ncrypto pki certificate chain TP-self-signed-2039815\n certificate\
+          \ self-signed 01\n  3082042A 30820292 A0030201 02020101 300D0609 2A864886\
+          \ F70D0101 0D050030\n  2E312C30 2A060355 04031323 494F532D 53656C66 2D536967\
+          \ 6E65642D 43657274\n  69666963 6174652D 32303339 38313530 1E170D32 36313231\
+          \ 37313631 3432305A\n  170D3336 31323136 31363134 32305A30 2E312C30 2A060355\
+          \ 04031323 494F532D\n  53656C66 2D536967 6E65642D 43657274 69666963 6174652D\
+          \ 32303339 38313530\n  8201A230 0D06092A 864886F7 0D010101 05000382 018F0030\
+          \ 82018A02 82018100\n  C5187AFA 6155AEA1 82420807 2F6352C8 8A6F5047 42264EA4\
+          \ DC561FE5 4981DD81\n  6F3F5298 E6A0FA9B 3CD5A148 A1ACF83D 0C2795C1 A18F990C\
+          \ 1542A81A 48B59A83\n  90A1CCD7 690041F1 BF97C92D 4D69E391 0DB3E883 BF0E9366\
+          \ A69D64BF 4A6E8310\n  DBFB474D 49E287C9 BD6D9713 337CF625 B02C5178 3D5E6028\
+          \ 235C10F2 74634FF7\n  D27AEF3E 959D4337 56DAEE49 41510E4A CABEE126 66B9B02F\
+          \ EAA7C33C A9EC444A\n  15DC11F9 E8571AFC 1C6BBEB2 87D6D779 3DB4EBB3 8A367AD4\
+          \ 39BB7AED 4C6E7222\n  F9C9B737 90739A3C 1DF616C1 92B71477 A02224AB F5273FDF\
+          \ 204E0CCB DF2F196A\n  FCA280C7 5FDDF256 F06050C2 DA645BC0 906E5898 3887BDBC\
+          \ 0C793472 0E28EE6C\n  3A2580E0 6EF15797 EF48858B 5750F236 ADCC1C39 86CAD5F8\
+          \ 67B780D2 42414576\n  BD1D1EE7 35D09589 5E4D9F55 D9AF9F16 BB68A4B4 456A75D8\
+          \ C23FBEC1 AF6C65FB\n  1D9A68E0 91833FC7 9B38A6C6 E4753BE5 338F5F43 785260AF\
+          \ 04678FC1 52C8B595\n  A9E17385 FF9E8047 5952ED8E 5F3859F7 179D00D8 FFEE63EB\
+          \ 9762D3E5 6E6CEF89\n  02030100 01A35330 51301D06 03551D0E 04160414 7707D735\
+          \ 5F66F96F 94919E33\n  B0B7FA41 16836D33 301F0603 551D2304 18301680 147707D7\
+          \ 355F66F9 6F94919E\n  33B0B7FA 4116836D 33300F06 03551D13 0101FF04 05300301\
+          \ 01FF300D 06092A86\n  4886F70D 01010D05 00038201 810023A1 C48A9EAF F200D6DF\
+          \ 851C5AF4 6DB85DFE\n  DF40B2A1 ECEED18B 449B02B6 A423BE3B 225FBD05 819F13A2\
+          \ 5092530E 2210FCE7\n  BB05D253 408EBF10 C0D63B31 3A50EFB0 0AC06387 2C42861C\
+          \ 930675FA AE137C15\n  07AFE89C 3F6F2752 2966A1BA 561764D1 FAEE2EBC 9E9D2459\
+          \ DF4B7F60 E7F60392\n  83AADBED B3475CAC 8F98BC20 93B91657 BC3E79C7 49D6B4CA\
+          \ BCF30F84 617FE74C\n  FF2755C0 81D753D8 11AB89CE 52D27A0B 48E06AB9 845EEFA5\
+          \ 29415B47 641BFE5C\n  613284EE E922F15A 59978D74 770A9529 312ABD9F 2292939D\
+          \ 9887DAED A6CA14DB\n  3BFC4C4A 438BCC2B 7157E931 B1DC14FE 536C8163 E36B933C\
+          \ 72091A7F FB4C5360\n  ED0F09F8 B87B5A63 A9A694B9 CA9E1BEB FD1F1D3C F0DB852D\
+          \ 7EF0B791 9D1A3B6B\n  E3F1C544 8993452C 4B781362 FD61D061 3F204355 010C28A8\
+          \ 0ADD57F4 DC06DDF9\n  2E48F112 2BDD2B21 CDE3828F 2AF0A4C3 408ED19F 2BFE6B50\
+          \ 92388280 9539853E\n  47A410CC 0ECF77E1 4945B943 9E930D36 AC8A87EE 8FA4687F\
+          \ 6A5F4FB0 A2DE94EF\n  C325465F 62BDDF8C F82F25C5 1CF4\n  \tquit\n!\n!\n\
+          memory free low-watermark processor 78653\n!\n!\nspanning-tree mode rapid-pvst\n\
+          spanning-tree extend system-id\n!\n!\nvlan internal allocation policy ascending\n\
+          !\nvlan 10\n name SALES\n!\nvlan 20\n name ENGINEERING\n!\nvlan 99\n name\
+          \ MGMT\n!\nvlan 998\n name PARKING\n!\nvlan 999\n name NATIVE\n!\n!\n!\n\
+          !\n!\n!\n!\ninterface Loopback0\n ip address 10.10.254.21 255.255.255.255\n\
+          \ no ip route-cache\n!\ninterface Port-channel1\n switchport trunk encapsulation\
+          \ dot1q\n switchport trunk native vlan 999\n switchport trunk allowed vlan\
+          \ 10,20,99\n switchport mode trunk\n switchport nonegotiate\n!\ninterface\
+          \ Port-channel2\n switchport trunk encapsulation dot1q\n switchport trunk\
+          \ native vlan 999\n switchport trunk allowed vlan 10,20,99\n switchport\
+          \ mode trunk\n switchport nonegotiate\n!\ninterface Ethernet0/0\n description\
+          \ TO-KT-HQ-CSW-01-Gi1/0\n switchport trunk encapsulation dot1q\n switchport\
+          \ trunk native vlan 999\n switchport trunk allowed vlan 10,20,99\n switchport\
+          \ mode trunk\n switchport nonegotiate\n channel-group 1 mode active\n!\n\
+          interface Ethernet0/1\n description TO-KT-HQ-CSW-01-Gi1/1\n switchport trunk\
+          \ encapsulation dot1q\n switchport trunk native vlan 999\n switchport trunk\
+          \ allowed vlan 10,20,99\n switchport mode trunk\n switchport nonegotiate\n\
+          \ channel-group 1 mode active\n!\ninterface Ethernet0/2\n description TO-KT-HQ-CSW-02-Gi1/0\n\
+          \ switchport trunk encapsulation dot1q\n switchport trunk native vlan 999\n\
+          \ switchport trunk allowed vlan 10,20,99\n switchport mode trunk\n switchport\
+          \ nonegotiate\n channel-group 2 mode active\n!\ninterface Ethernet0/3\n\
+          \ description TO-KT-HQ-CSW-02-Gi1/1\n switchport trunk encapsulation dot1q\n\
+          \ switchport trunk native vlan 999\n switchport trunk allowed vlan 10,20,99\n\
+          \ switchport mode trunk\n switchport nonegotiate\n channel-group 2 mode\
+          \ active\n!\ninterface Ethernet1/0\n description TO-SALES-PC-01-eth0\n switchport\
+          \ access vlan 10\n switchport mode access\n spanning-tree portfast\n spanning-tree\
+          \ bpduguard enable\n!\ninterface Ethernet1/1\n description TO-ENG-PC-01-eth0\n\
+          \ switchport access vlan 20\n switchport mode access\n spanning-tree portfast\n\
+          \ spanning-tree bpduguard enable\n!\ninterface Ethernet1/2\n description\
+          \ UNUSED\n switchport access vlan 998\n switchport mode access\n shutdown\n\
+          !\ninterface Ethernet1/3\n description UNUSED\n switchport access vlan 998\n\
+          \ switchport mode access\n shutdown\n!\ninterface Vlan99\n ip address 10.10.1.132\
+          \ 255.255.255.224\n no ip route-cache\n!\nip default-gateway 10.10.1.129\n\
+          ip forward-protocol nd\nip forward-protocol udp\nip forward-protocol udp\
+          \ tftp\n!\n!\nip ftp passive\nip telnet tos C0\nip telnet comport enable\n\
+          ip telnet comport flow level 16\nip telnet comport receive window 4128\n\
+          ip telnet comport disconnect delay 0\nno ip http server\nip http secure-server\n\
+          ip tftp arp-glean\nip tftp blocksize 512\nip ssh bulk-mode 131072\nip ssh\
+          \ stricthostkeycheck accept-new\n!\nno logging btrace\n!\n!\n!\ncontrol-plane\n\
+          !\n!\n!\nline con 0\n exec-timeout 0 0\n logging synchronous\nline aux 0\n\
+          line vty 0 4\n exec-timeout 0 0\n login\n transport input ssh\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n1
+    image_definition: null
+    label: KT-HQ-ASW-01
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -80
+    y: -400
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Ethernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Ethernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Ethernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: "Building configuration...\n\nCurrent configuration : 6270 bytes\n\
+          !\n! Last configuration change at 20:01:10 UTC Thu Dec 17 2026\n!\nversion\
+          \ 26.2\nservice timestamps debug datetime msec year\nservice timestamps\
+          \ log datetime msec year\n!\nhostname KT-HQ-ASW-02\n!\nboot-start-marker\n\
+          boot-end-marker\n!\n!\nno logging console\nno aaa new-model\n!\n!\n!\nno\
+          \ ip routing\n!\nno ip cef\n!\n!\n!\n!\n!\n!\n!\nip audit notify log\nip\
+          \ audit po max-events 100\nno ip domain lookup\nlogin on-success log\nno\
+          \ ipv6 cef\n!\n!\n!\n!\n!\n!\n!\nvtp mode transparent\n!\ncrypto pki trustpoint\
+          \ TP-self-signed-2039816\n enrollment selfsigned\n subject-name cn=IOS-Self-Signed-Certificate-2039816\n\
+          \ revocation-check none\n rsakeypair TP-self-signed-2039816\n hash sha512\n\
+          !\n!\ncrypto pki certificate chain TP-self-signed-2039816\n certificate\
+          \ self-signed 01\n  3082042A 30820292 A0030201 02020101 300D0609 2A864886\
+          \ F70D0101 0D050030\n  2E312C30 2A060355 04031323 494F532D 53656C66 2D536967\
+          \ 6E65642D 43657274\n  69666963 6174652D 32303339 38313630 1E170D32 36313231\
+          \ 37313631 3432325A\n  170D3336 31323136 31363134 32325A30 2E312C30 2A060355\
+          \ 04031323 494F532D\n  53656C66 2D536967 6E65642D 43657274 69666963 6174652D\
+          \ 32303339 38313630\n  8201A230 0D06092A 864886F7 0D010101 05000382 018F0030\
+          \ 82018A02 82018100\n  C670472B 47C928E6 EE9A7582 03C027D9 32D13B2F ED1EA5D0\
+          \ 4776FEC9 B7B98FE8\n  21ECAD48 27E077BE 15ED9E8F C180327C C538A103 61CB0863\
+          \ 5A525625 D4841016\n  39116895 6EB6F603 AD2C3DDB 83DE9FE8 3916C2F1 CEDF31A5\
+          \ D33BAFAF 51D5B834\n  2C1D9F35 A7B7540C B737A24E 0A86009F 7AAC612D 2163F9CB\
+          \ C73DFE2E 719653ED\n  86240FA6 A6E94BF0 83418016 21EA67E2 EC8358FB 56F00C1D\
+          \ 2C35A42C 12F2863F\n  4821B463 4952C7F9 06FF517F 921DC8A2 B32FC031 2538C42F\
+          \ 9ADCD515 BB4B8633\n  AEB350C5 5344D4E0 A5F5809F 3138D857 3E33D9F5 4229B2F5\
+          \ 31EB0B3F C938DCAF\n  82B74B83 387BA131 3104EA3C 495C421E 0D4DDD75 E7F2011B\
+          \ D59F8033 84CFCD19\n  C29A74F1 7C5E490D 7284807B F3CB0753 286AADC0 92A03F1F\
+          \ 226184BA 6A010B07\n  742CCE6E C6505A5D 4E2C9537 311E107E F59745D6 1346EBF9\
+          \ 5640EBBD DA8CB1D2\n  BD4076E8 8C923497 A06807C6 60860EC7 9CEC211E 57F98DC8\
+          \ 9CA7AF34 19065337\n  9E1FD50E 79D13447 45C373CD 04C7D4C4 629DA701 6416DE7B\
+          \ 8CF0D717 F07B1A0F\n  02030100 01A35330 51301D06 03551D0E 04160414 3C62DDC9\
+          \ B4597FC2 7AFAF764\n  7E2D65C7 0DC5C406 301F0603 551D2304 18301680 143C62DD\
+          \ C9B4597F C27AFAF7\n  647E2D65 C70DC5C4 06300F06 03551D13 0101FF04 05300301\
+          \ 01FF300D 06092A86\n  4886F70D 01010D05 00038201 81004BDE 896A226D A193BC03\
+          \ 4908F791 99E5CE8F\n  5678C850 517D401E B0E3272D 9E876D49 12C13C32 38A8D416\
+          \ 1C8AD706 A54045B0\n  1AD81966 22B6BF14 5909FAD5 00733582 E98E0F18 6D778AC0\
+          \ 30591EE9 5CC10899\n  66063FE6 9F570F86 BA7A34B1 35866D53 F7E0A196 56E30AA2\
+          \ B26E2844 BB19F4FB\n  D75D3E9C 1A274643 D76FFDF3 2E4C7339 5E65B933 F431963C\
+          \ 8FB48C90 74DD312C\n  85EE162F 23B459DF FF2BEC0E 0BEC6B49 4347ED85 E9954218\
+          \ 3B3C82A0 068764A5\n  199AA0FC 2631427D BB7D50B2 E5A30869 31F71965 FB6A0D47\
+          \ E8167B02 5C26CFEE\n  6B01BF1A 2B18306E 513976F8 FA1BF639 4FDF7790 ED65A35C\
+          \ 0139632D 86F08222\n  6CF838D3 B2FA6C12 F9402BA1 54DB2CD4 E8FC0567 0E8ED547\
+          \ 3B58572D 8ED6E9C9\n  3CD9B9DF 0DB9551D E1F0D18A E9623F48 D97E0445 AD902F1C\
+          \ 6A15CC47 A85A47E4\n  D9A8A054 2F10D915 3BF3CF1E 0F15A050 9D94CA9B 4F9AA031\
+          \ 1A2C46FC 0E8DC8FC\n  5FE74704 FA9E6A69 F2DCBB64 D75C6C53 785CC324 3610FE71\
+          \ 229DFD66 D3D99B4B\n  9D2758E1 334E21FF 137F51E1 5EAB\n  \tquit\n!\n!\n\
+          memory free low-watermark processor 78653\n!\n!\nspanning-tree mode rapid-pvst\n\
+          spanning-tree extend system-id\n!\n!\nvlan internal allocation policy ascending\n\
+          !\nvlan 30\n name HR-FINANCE\n!\nvlan 40\n name SERVERS\n!\nvlan 70\n name\
+          \ GUEST\n!\nvlan 99\n name MGMT\n!\nvlan 998\n name PARKING\n!\nvlan 999\n\
+          \ name NATIVE\n!\n!\n!\n!\n!\n!\n!\ninterface Loopback0\n ip address 10.10.254.22\
+          \ 255.255.255.255\n no ip route-cache\n!\ninterface Port-channel1\n switchport\
+          \ trunk encapsulation dot1q\n switchport trunk native vlan 999\n switchport\
+          \ trunk allowed vlan 30,40,70,99\n switchport mode trunk\n switchport nonegotiate\n\
+          !\ninterface Port-channel2\n switchport trunk encapsulation dot1q\n switchport\
+          \ trunk native vlan 999\n switchport trunk allowed vlan 30,40,70,99\n switchport\
+          \ mode trunk\n switchport nonegotiate\n!\ninterface Ethernet0/0\n description\
+          \ TO-KT-HQ-CSW-01-Gi1/2\n switchport trunk encapsulation dot1q\n switchport\
+          \ trunk native vlan 999\n switchport trunk allowed vlan 30,40,70,99\n switchport\
+          \ mode trunk\n switchport nonegotiate\n channel-group 1 mode active\n!\n\
+          interface Ethernet0/1\n description TO-KT-HQ-CSW-01-Gi1/3\n switchport trunk\
+          \ encapsulation dot1q\n switchport trunk native vlan 999\n switchport trunk\
+          \ allowed vlan 30,40,70,99\n switchport mode trunk\n switchport nonegotiate\n\
+          \ channel-group 1 mode active\n!\ninterface Ethernet0/2\n description TO-KT-HQ-CSW-02-Gi1/2\n\
+          \ switchport trunk encapsulation dot1q\n switchport trunk native vlan 999\n\
+          \ switchport trunk allowed vlan 30,40,70,99\n switchport mode trunk\n switchport\
+          \ nonegotiate\n channel-group 2 mode active\n!\ninterface Ethernet0/3\n\
+          \ description TO-KT-HQ-CSW-02-Gi1/3\n switchport trunk encapsulation dot1q\n\
+          \ switchport trunk native vlan 999\n switchport trunk allowed vlan 30,40,70,99\n\
+          \ switchport mode trunk\n switchport nonegotiate\n channel-group 2 mode\
+          \ active\n!\ninterface Ethernet1/0\n description TO-HR-PC-01-eth0\n switchport\
+          \ access vlan 30\n switchport mode access\n spanning-tree portfast\n spanning-tree\
+          \ bpduguard enable\n!\ninterface Ethernet1/1\n description TO-SRV-01-eth0\n\
+          \ switchport access vlan 40\n switchport mode access\n spanning-tree portfast\n\
+          \ spanning-tree bpduguard enable\n!\ninterface Ethernet1/2\n description\
+          \ TO-GUEST-PC-01-eth0\n switchport access vlan 70\n switchport mode access\n\
+          \ spanning-tree portfast\n spanning-tree bpduguard enable\n!\ninterface\
+          \ Ethernet1/3\n description UNUSED\n switchport access vlan 998\n switchport\
+          \ mode access\n shutdown\n!\ninterface Vlan99\n ip address 10.10.1.133 255.255.255.224\n\
+          \ no ip route-cache\n!\nip default-gateway 10.10.1.129\nip forward-protocol\
+          \ nd\nip forward-protocol udp\nip forward-protocol udp tftp\n!\n!\nip ftp\
+          \ passive\nip telnet tos C0\nip telnet comport enable\nip telnet comport\
+          \ flow level 16\nip telnet comport receive window 4128\nip telnet comport\
+          \ disconnect delay 0\nno ip http server\nip http secure-server\nip tftp\
+          \ arp-glean\nip tftp blocksize 512\nip ssh bulk-mode 131072\nip ssh stricthostkeycheck\
+          \ accept-new\n!\nno logging btrace\n!\n!\n!\ncontrol-plane\n!\n!\n!\nline\
+          \ con 0\n exec-timeout 0 0\n logging synchronous\nline aux 0\nline vty 0\
+          \ 4\n exec-timeout 0 0\n login\n transport input ssh\n!\n!\nend"
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n2
+    image_definition: null
+    label: KT-HQ-ASW-02
+    node_definition: ioll2-xe
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 240
+    y: -400
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: Ethernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: Ethernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: Ethernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: Ethernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: Ethernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: Ethernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: Ethernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: Ethernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration: []
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n3
+    image_definition: null
+    label: ISP
+    node_definition: external_connector
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 80
+    y: -920
+    interfaces:
+      - id: i0
+        label: port
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 6647 bytes
+          !
+          ! Last configuration change at 20:00:44 UTC Thu Dec 17 2026
+          !
+          version 15.2
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service compress-config
+          !
+          hostname KT-HQ-CSW-01
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          no process cpu extended history
+          no process cpu autoprofile hog
+          !
+          !
+          !
+          !
+          !
+          vtp mode transparent
+          !
+          !
+          !
+          no ip domain-lookup
+          ip cef
+          no ipv6 cef
+          !
+          !
+          !
+          spanning-tree mode rapid-pvst
+          spanning-tree extend system-id
+          spanning-tree vlan 10,20,99 priority 24576
+          spanning-tree vlan 30,40,70 priority 28672
+          !
+          !
+          vlan 10
+           name SALES
+          !
+          vlan 20
+           name ENGINEERING
+          !
+          vlan 30
+           name HR-FINANCE
+          !
+          vlan 40
+           name SERVERS
+          !
+          vlan 70
+           name GUEST
+          !
+          vlan 99
+           name MGMT
+          !
+          vlan 998
+           name PARKING
+          !
+          vlan 999
+           name NATIVE
+          !
+          track 1 interface GigabitEthernet0/0 line-protocol
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 10.10.254.11 255.255.255.255
+          !
+          interface Port-channel1
+           switchport trunk allowed vlan 10,20,30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+          !
+          interface Port-channel2
+           switchport trunk allowed vlan 10,20,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+          !
+          interface Port-channel3
+           switchport trunk allowed vlan 30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+          !
+          interface GigabitEthernet0/0
+           description TO-KT-HQ-EDGE-01-E0/0
+           no switchport
+           ip address 10.10.255.2 255.255.255.252
+           negotiation auto
+          !
+          interface GigabitEthernet0/1
+           description TO-KT-HQ-CSW-02-Gi0/1
+           switchport trunk allowed vlan 10,20,30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 1 mode active
+          !
+          interface GigabitEthernet0/2
+           description TO-KT-HQ-CSW-02-Gi0/2
+           switchport trunk allowed vlan 10,20,30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 1 mode active
+          !
+          interface GigabitEthernet0/3
+           description UNUSED
+           switchport access vlan 998
+           switchport mode access
+           shutdown
+           negotiation auto
+           no cdp enable
+          !
+          interface GigabitEthernet1/0
+           description TO-KT-HQ-ASW-01-E0/0
+           switchport trunk allowed vlan 10,20,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 2 mode active
+          !
+          interface GigabitEthernet1/1
+           description TO-KT-HQ-ASW-01-E0/1
+           switchport trunk allowed vlan 10,20,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 2 mode active
+          !
+          interface GigabitEthernet1/2
+           description TO-KT-HQ-ASW-02-E0/0
+           switchport trunk allowed vlan 30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 3 mode active
+          !
+          interface GigabitEthernet1/3
+           description TO-KT-HQ-ASW-02-E0/1
+           switchport trunk allowed vlan 30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 3 mode active
+          !
+          interface Vlan10
+           ip address 10.10.0.130 255.255.255.128
+           standby version 2
+           standby 10 ip 10.10.0.129
+           standby 10 priority 110
+           standby 10 preempt
+           standby 10 track 1 decrement 20
+          !
+          interface Vlan20
+           ip address 10.10.1.2 255.255.255.192
+           standby version 2
+           standby 20 ip 10.10.1.1
+           standby 20 priority 110
+           standby 20 preempt
+           standby 20 track 1 decrement 20
+          !
+          interface Vlan30
+           ip address 10.10.1.66 255.255.255.224
+           standby version 2
+           standby 30 ip 10.10.1.65
+           standby 30 preempt
+          !
+          interface Vlan40
+           ip address 10.10.1.98 255.255.255.224
+           standby version 2
+           standby 40 ip 10.10.1.97
+           standby 40 preempt
+          !
+          interface Vlan70
+           ip address 10.10.0.2 255.255.255.128
+           standby version 2
+           standby 70 ip 10.10.0.1
+           standby 70 preempt
+          !
+          interface Vlan99
+           ip address 10.10.1.130 255.255.255.224
+           standby version 2
+           standby 99 ip 10.10.1.129
+           standby 99 priority 110
+           standby 99 preempt
+           standby 99 track 1 decrement 20
+          !
+          router ospf 1
+           router-id 10.10.254.11
+           passive-interface default
+           no passive-interface GigabitEthernet0/0
+           no passive-interface Vlan99
+           network 10.10.0.0 0.0.255.255 area 0
+          !
+          ip forward-protocol nd
+          !
+          ip http server
+          ip http secure-server
+          !
+          ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          !
+          !
+          no service-routing capabilities-manager
+          !
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner incoming ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner login ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n4
+    image_definition: null
+    label: KT-HQ-CSW-01
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -80
+    y: -600
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: ios_config.txt
+        content: |-
+          Building configuration...
+
+          Current configuration : 6647 bytes
+          !
+          ! Last configuration change at 19:59:10 UTC Thu Dec 17 2026
+          !
+          version 15.2
+          service timestamps debug datetime msec
+          service timestamps log datetime msec
+          no service password-encryption
+          service compress-config
+          !
+          hostname KT-HQ-CSW-02
+          !
+          boot-start-marker
+          boot-end-marker
+          !
+          !
+          no logging console
+          !
+          no aaa new-model
+          no process cpu extended history
+          no process cpu autoprofile hog
+          !
+          !
+          !
+          !
+          !
+          vtp mode transparent
+          !
+          !
+          !
+          no ip domain-lookup
+          ip cef
+          no ipv6 cef
+          !
+          !
+          !
+          spanning-tree mode rapid-pvst
+          spanning-tree extend system-id
+          spanning-tree vlan 10,20,99 priority 28672
+          spanning-tree vlan 30,40,70 priority 24576
+          !
+          !
+          vlan 10
+           name SALES
+          !
+          vlan 20
+           name ENGINEERING
+          !
+          vlan 30
+           name HR-FINANCE
+          !
+          vlan 40
+           name SERVERS
+          !
+          vlan 70
+           name GUEST
+          !
+          vlan 99
+           name MGMT
+          !
+          vlan 998
+           name PARKING
+          !
+          vlan 999
+           name NATIVE
+          !
+          track 1 interface GigabitEthernet0/0 line-protocol
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          !
+          interface Loopback0
+           ip address 10.10.254.12 255.255.255.255
+          !
+          interface Port-channel1
+           switchport trunk allowed vlan 10,20,30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+          !
+          interface Port-channel2
+           switchport trunk allowed vlan 10,20,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+          !
+          interface Port-channel3
+           switchport trunk allowed vlan 30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+          !
+          interface GigabitEthernet0/0
+           description TO-KT-HQ-EDGE-01-E0/1
+           no switchport
+           ip address 10.10.255.6 255.255.255.252
+           negotiation auto
+          !
+          interface GigabitEthernet0/1
+           description TO-KT-HQ-CSW-01-Gi0/1
+           switchport trunk allowed vlan 10,20,30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 1 mode active
+          !
+          interface GigabitEthernet0/2
+           description TO-KT-HQ-CSW-01-Gi0/2
+           switchport trunk allowed vlan 10,20,30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 1 mode active
+          !
+          interface GigabitEthernet0/3
+           description UNUSED
+           switchport access vlan 998
+           switchport mode access
+           shutdown
+           negotiation auto
+           no cdp enable
+          !
+          interface GigabitEthernet1/0
+           description TO-KT-HQ-ASW-01-E0/2
+           switchport trunk allowed vlan 10,20,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 2 mode active
+          !
+          interface GigabitEthernet1/1
+           description TO-KT-HQ-ASW-01-E0/3
+           switchport trunk allowed vlan 10,20,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 2 mode active
+          !
+          interface GigabitEthernet1/2
+           description TO-KT-HQ-ASW-02-E0/2
+           switchport trunk allowed vlan 30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 3 mode active
+          !
+          interface GigabitEthernet1/3
+           description TO-KT-HQ-ASW-02-E0/3
+           switchport trunk allowed vlan 30,40,70,99
+           switchport trunk encapsulation dot1q
+           switchport trunk native vlan 999
+           switchport mode trunk
+           switchport nonegotiate
+           negotiation auto
+           channel-group 3 mode active
+          !
+          interface Vlan10
+           ip address 10.10.0.131 255.255.255.128
+           standby version 2
+           standby 10 ip 10.10.0.129
+           standby 10 preempt
+          !
+          interface Vlan20
+           ip address 10.10.1.3 255.255.255.192
+           standby version 2
+           standby 20 ip 10.10.1.1
+           standby 20 preempt
+          !
+          interface Vlan30
+           ip address 10.10.1.67 255.255.255.224
+           standby version 2
+           standby 30 ip 10.10.1.65
+           standby 30 priority 110
+           standby 30 preempt
+           standby 30 track 1 decrement 20
+          !
+          interface Vlan40
+           ip address 10.10.1.99 255.255.255.224
+           standby version 2
+           standby 40 ip 10.10.1.97
+           standby 40 priority 110
+           standby 40 preempt
+           standby 40 track 1 decrement 20
+          !
+          interface Vlan70
+           ip address 10.10.0.3 255.255.255.128
+           standby version 2
+           standby 70 ip 10.10.0.1
+           standby 70 priority 110
+           standby 70 preempt
+           standby 70 track 1 decrement 20
+          !
+          interface Vlan99
+           ip address 10.10.1.131 255.255.255.224
+           standby version 2
+           standby 99 ip 10.10.1.129
+           standby 99 preempt
+          !
+          router ospf 1
+           router-id 10.10.254.12
+           passive-interface default
+           no passive-interface GigabitEthernet0/0
+           no passive-interface Vlan99
+           network 10.10.0.0 0.0.255.255 area 0
+          !
+          ip forward-protocol nd
+          !
+          ip http server
+          ip http secure-server
+          !
+          ip ssh server algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          ip ssh client algorithm encryption aes128-ctr aes192-ctr aes256-ctr
+          !
+          !
+          no service-routing capabilities-manager
+          !
+          !
+          !
+          !
+          control-plane
+          !
+          banner exec ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner incoming ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          banner login ^C
+          IOSv - Cisco Systems Confidential -
+
+          Supplemental End User License Restrictions
+
+          This IOSv software is provided AS-IS without warranty of any kind. Under no circumstances may this software be used separate from the Cisco Modeling Labs Software that this software was provided with, or deployed or used as part of a production environment.
+
+          By using the software, you agree to abide by the terms and conditions of the Cisco End User License Agreement at http://www.cisco.com/go/eula. Unauthorized use or distribution of this software is expressly prohibited.
+          ^C
+          !
+          line con 0
+           exec-timeout 0 0
+           logging synchronous
+          line aux 0
+          line vty 0 4
+           exec-timeout 0 0
+           login
+          !
+          !
+          end
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n5
+    image_definition: null
+    label: KT-HQ-CSW-02
+    node_definition: iosvl2
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 240
+    y: -600
+    interfaces:
+      - id: i0
+        label: Loopback0
+        mac_address: null
+        type: loopback
+      - id: i1
+        label: GigabitEthernet0/0
+        mac_address: null
+        type: physical
+        slot: 0
+      - id: i2
+        label: GigabitEthernet0/1
+        mac_address: null
+        type: physical
+        slot: 1
+      - id: i3
+        label: GigabitEthernet0/2
+        mac_address: null
+        type: physical
+        slot: 2
+      - id: i4
+        label: GigabitEthernet0/3
+        mac_address: null
+        type: physical
+        slot: 3
+      - id: i5
+        label: GigabitEthernet1/0
+        mac_address: null
+        type: physical
+        slot: 4
+      - id: i6
+        label: GigabitEthernet1/1
+        mac_address: null
+        type: physical
+        slot: 5
+      - id: i7
+        label: GigabitEthernet1/2
+        mac_address: null
+        type: physical
+        slot: 6
+      - id: i8
+        label: GigabitEthernet1/3
+        mac_address: null
+        type: physical
+        slot: 7
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname inserthostname-here
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          ip link set eth0 up
+          ip addr add 10.10.0.138/25 dev eth0
+          ip route add default via 10.10.0.129
+          echo "nameserver 8.8.8.8" > /etc/resolv.conf
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n6
+    image_definition: null
+    label: SALES-PC-01
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: -160
+    y: -240
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname inserthostname-here
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          ip link set eth0 up
+          ip addr add 10.10.1.10/26 dev eth0
+          ip route add default via 10.10.1.1
+          echo "nameserver 8.8.8.8" > /etc/resolv.conf
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n7
+    image_definition: null
+    label: ENG-PC-01
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 0
+    y: -240
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname inserthostname-here
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          ip link set eth0 up
+          ip addr add 10.10.1.74/27 dev eth0
+          ip route add default via 10.10.1.65
+          echo "nameserver 8.8.8.8" > /etc/resolv.conf
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n8
+    image_definition: null
+    label: HR-PC-01
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 160
+    y: -240
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname inserthostname-here
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          ip link set eth0 up
+          ip addr add 10.10.1.106/27 dev eth0
+          ip route add default via 10.10.1.97
+          echo "nameserver 8.8.8.8" > /etc/resolv.conf
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n9
+    image_definition: null
+    label: SRV-01
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 240
+    y: -240
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+  - boot_disk_size: null
+    configuration:
+      - name: node.cfg
+        content: |-
+          # this is a shell script which will be sourced at boot
+          hostname inserthostname-here
+          # configurable user account
+          USERNAME=cisco
+          PASSWORD=cisco
+          ip link set eth0 up
+          ip addr add 10.10.0.10/25 dev eth0
+          ip route add default via 10.10.0.1
+          echo "nameserver 8.8.8.8" > /etc/resolv.conf
+    cpu_limit: null
+    cpus: null
+    data_volume: null
+    hide_links: false
+    id: n10
+    image_definition: null
+    label: GUEST-PC-01
+    node_definition: alpine
+    parameters: {}
+    priority: null
+    pyats:
+      username: null
+      password: null
+      enable_password: null
+    ram: null
+    tags: []
+    x: 320
+    y: -240
+    interfaces:
+      - id: i0
+        label: eth0
+        mac_address: null
+        type: physical
+        slot: 0
+links:
+  - id: l0
+    n1: n4
+    n2: n5
+    i1: i2
+    i2: i2
+    conditioning: {}
+    label: KT-HQ-CSW-01-GigabitEthernet0/1<->KT-HQ-CSW-02-GigabitEthernet0/1
+  - id: l1
+    n1: n4
+    n2: n5
+    i1: i3
+    i2: i3
+    conditioning: {}
+    label: KT-HQ-CSW-01-GigabitEthernet0/2<->KT-HQ-CSW-02-GigabitEthernet0/2
+  - id: l2
+    n1: n0
+    n2: n4
+    i1: i1
+    i2: i1
+    conditioning: {}
+    label: KT-HQ-EDGE-01-Ethernet0/0<->KT-HQ-CSW-01-GigabitEthernet0/0
+  - id: l3
+    n1: n0
+    n2: n5
+    i1: i2
+    i2: i1
+    conditioning: {}
+    label: KT-HQ-EDGE-01-Ethernet0/1<->KT-HQ-CSW-02-GigabitEthernet0/0
+  - id: l4
+    n1: n0
+    n2: n3
+    i1: i3
+    i2: i0
+    conditioning: {}
+    label: KT-HQ-EDGE-01-Ethernet0/2<->Internet-port
+  - id: l5
+    n1: n4
+    n2: n1
+    i1: i5
+    i2: i1
+    conditioning: {}
+    label: KT-HQ-CSW-01-GigabitEthernet1/0<->KT-HQ-ASW-01-Ethernet0/0
+  - id: l6
+    n1: n4
+    n2: n1
+    i1: i6
+    i2: i2
+    conditioning: {}
+    label: KT-HQ-CSW-01-GigabitEthernet1/1<->KT-HQ-ASW-01-Ethernet0/1
+  - id: l7
+    n1: n4
+    n2: n2
+    i1: i7
+    i2: i1
+    conditioning: {}
+    label: KT-HQ-CSW-01-GigabitEthernet1/2<->KT-HQ-ASW-02-Ethernet0/0
+  - id: l8
+    n1: n4
+    n2: n2
+    i1: i8
+    i2: i2
+    conditioning: {}
+    label: KT-HQ-CSW-01-GigabitEthernet1/3<->KT-HQ-ASW-02-Ethernet0/1
+  - id: l9
+    n1: n5
+    n2: n1
+    i1: i5
+    i2: i3
+    conditioning: {}
+    label: KT-HQ-CSW-02-GigabitEthernet1/0<->KT-HQ-ASW-01-Ethernet0/2
+  - id: l10
+    n1: n5
+    n2: n1
+    i1: i6
+    i2: i4
+    conditioning: {}
+    label: KT-HQ-CSW-02-GigabitEthernet1/1<->KT-HQ-ASW-01-Ethernet0/3
+  - id: l11
+    n1: n5
+    n2: n2
+    i1: i7
+    i2: i3
+    conditioning: {}
+    label: KT-HQ-CSW-02-GigabitEthernet1/2<->KT-HQ-ASW-02-Ethernet0/2
+  - id: l12
+    n1: n5
+    n2: n2
+    i1: i8
+    i2: i4
+    conditioning: {}
+    label: KT-HQ-CSW-02-GigabitEthernet1/3<->KT-HQ-ASW-02-Ethernet0/3
+  - id: l13
+    n1: n6
+    n2: n1
+    i1: i0
+    i2: i5
+    conditioning: {}
+    label: SALES-PC-01-eth0<->KT-HQ-ASW-01-Ethernet1/0
+  - id: l14
+    n1: n1
+    n2: n7
+    i1: i6
+    i2: i0
+    conditioning: {}
+    label: KT-HQ-ASW-01-Ethernet1/1<->ENG-PC-01-eth0
+  - id: l15
+    n1: n2
+    n2: n8
+    i1: i5
+    i2: i0
+    conditioning: {}
+    label: KT-HQ-ASW-02-Ethernet1/0<->HR-PC-01-eth0
+  - id: l16
+    n1: n2
+    n2: n9
+    i1: i6
+    i2: i0
+    conditioning: {}
+    label: KT-HQ-ASW-02-Ethernet1/1<->SRV-01-eth0
+  - id: l17
+    n1: n2
+    n2: n10
+    i1: i7
+    i2: i0
+    conditioning: {}
+    label: KT-HQ-ASW-02-Ethernet1/2<->GUEST-PC-01-eth0
+lab:
+  description: ''
+  notes: ''
+  title: Project 07
+  node_staging:
+    enabled: false
+    start_remaining: true
+    abort_on_failure: false
+  version: 0.3.2

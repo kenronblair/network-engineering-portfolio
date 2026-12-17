@@ -8,9 +8,9 @@ KenronTech Corp is a fictional 130-person IT services company with one headquart
 
 | # | Project | Status |
 |---|---|---|
-| 07 | [Core Network Build](07-core-network-build/) | 🔨 Build and failover testing complete; lab export pending |
+| 07 | [Core Network Build](07-core-network-build/) | 🔨 Build, failover testing and export complete; fresh-import check pending |
 
-**Project 07 results.** Phase F broke one bundle member, a whole access uplink, a VLAN gateway, a core uplink, a whole core and the ISP link, then tested recovery, while SALES-PC-01 pinged 8.8.8.8 about once per second. The worst result was T1, with 82 of 173 pings lost. IOL ports stay up when the far end shuts, so LACP held the dead member until its 90 s slow timeout. Losing CSW-01's uplink (T4) cost 3 pings, losing the whole core (T5) cost 11 because of the 10 s HSRP hold time, and recovery (T7) lost 0. Full results are in [failover-tests.md](07-core-network-build/failover-tests.md). The CML export, running configs and topology screenshot aren't in the repo yet, and I still need to check that the export imports into a fresh lab.
+**Project 07 results.** Phase F broke one bundle member, a whole access uplink, a VLAN gateway, a core uplink, a whole core and the ISP link, then tested recovery, while SALES-PC-01 pinged 8.8.8.8 about once per second. The worst result was T1, with 82 of 173 pings lost. IOL ports stay up when the far end shuts, so LACP held the dead member until its 90 s slow timeout. Losing CSW-01's uplink (T4) cost 3 pings, losing the whole core (T5) cost 11 because of the 10 s HSRP hold time, and recovery (T7) lost 0. Full results are in [failover-tests.md](07-core-network-build/failover-tests.md). The [CML export](07-core-network-build/kenrontech-core.yaml), [running configs](07-core-network-build/configs/) and topology screenshot are in the Project 07 folder. I still need to check that the export imports into a fresh lab.
 
 ## Roadmap
 

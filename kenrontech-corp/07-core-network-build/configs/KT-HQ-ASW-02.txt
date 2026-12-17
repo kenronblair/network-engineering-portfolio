@@ -1,0 +1,248 @@
+Building configuration...
+
+Current configuration : 6270 bytes
+!
+! Last configuration change at 20:01:10 UTC Thu Dec 17 2026
+!
+version 26.2
+service timestamps debug datetime msec year
+service timestamps log datetime msec year
+!
+hostname KT-HQ-ASW-02
+!
+boot-start-marker
+boot-end-marker
+!
+!
+no logging console
+no aaa new-model
+!
+!
+!
+no ip routing
+!
+no ip cef
+!
+!
+!
+!
+!
+!
+!
+ip audit notify log
+ip audit po max-events 100
+no ip domain lookup
+login on-success log
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+vtp mode transparent
+!
+crypto pki trustpoint TP-self-signed-2039816
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2039816
+ revocation-check none
+ rsakeypair TP-self-signed-2039816
+ hash sha512
+!
+!
+crypto pki certificate chain TP-self-signed-2039816
+ certificate self-signed 01
+  3082042A 30820292 A0030201 02020101 300D0609 2A864886 F70D0101 0D050030
+  2E312C30 2A060355 04031323 494F532D 53656C66 2D536967 6E65642D 43657274
+  69666963 6174652D 32303339 38313630 1E170D32 36313231 37313631 3432325A
+  170D3336 31323136 31363134 32325A30 2E312C30 2A060355 04031323 494F532D
+  53656C66 2D536967 6E65642D 43657274 69666963 6174652D 32303339 38313630
+  8201A230 0D06092A 864886F7 0D010101 05000382 018F0030 82018A02 82018100
+  C670472B 47C928E6 EE9A7582 03C027D9 32D13B2F ED1EA5D0 4776FEC9 B7B98FE8
+  21ECAD48 27E077BE 15ED9E8F C180327C C538A103 61CB0863 5A525625 D4841016
+  39116895 6EB6F603 AD2C3DDB 83DE9FE8 3916C2F1 CEDF31A5 D33BAFAF 51D5B834
+  2C1D9F35 A7B7540C B737A24E 0A86009F 7AAC612D 2163F9CB C73DFE2E 719653ED
+  86240FA6 A6E94BF0 83418016 21EA67E2 EC8358FB 56F00C1D 2C35A42C 12F2863F
+  4821B463 4952C7F9 06FF517F 921DC8A2 B32FC031 2538C42F 9ADCD515 BB4B8633
+  AEB350C5 5344D4E0 A5F5809F 3138D857 3E33D9F5 4229B2F5 31EB0B3F C938DCAF
+  82B74B83 387BA131 3104EA3C 495C421E 0D4DDD75 E7F2011B D59F8033 84CFCD19
+  C29A74F1 7C5E490D 7284807B F3CB0753 286AADC0 92A03F1F 226184BA 6A010B07
+  742CCE6E C6505A5D 4E2C9537 311E107E F59745D6 1346EBF9 5640EBBD DA8CB1D2
+  BD4076E8 8C923497 A06807C6 60860EC7 9CEC211E 57F98DC8 9CA7AF34 19065337
+  9E1FD50E 79D13447 45C373CD 04C7D4C4 629DA701 6416DE7B 8CF0D717 F07B1A0F
+  02030100 01A35330 51301D06 03551D0E 04160414 3C62DDC9 B4597FC2 7AFAF764
+  7E2D65C7 0DC5C406 301F0603 551D2304 18301680 143C62DD C9B4597F C27AFAF7
+  647E2D65 C70DC5C4 06300F06 03551D13 0101FF04 05300301 01FF300D 06092A86
+  4886F70D 01010D05 00038201 81004BDE 896A226D A193BC03 4908F791 99E5CE8F
+  5678C850 517D401E B0E3272D 9E876D49 12C13C32 38A8D416 1C8AD706 A54045B0
+  1AD81966 22B6BF14 5909FAD5 00733582 E98E0F18 6D778AC0 30591EE9 5CC10899
+  66063FE6 9F570F86 BA7A34B1 35866D53 F7E0A196 56E30AA2 B26E2844 BB19F4FB
+  D75D3E9C 1A274643 D76FFDF3 2E4C7339 5E65B933 F431963C 8FB48C90 74DD312C
+  85EE162F 23B459DF FF2BEC0E 0BEC6B49 4347ED85 E9954218 3B3C82A0 068764A5
+  199AA0FC 2631427D BB7D50B2 E5A30869 31F71965 FB6A0D47 E8167B02 5C26CFEE
+  6B01BF1A 2B18306E 513976F8 FA1BF639 4FDF7790 ED65A35C 0139632D 86F08222
+  6CF838D3 B2FA6C12 F9402BA1 54DB2CD4 E8FC0567 0E8ED547 3B58572D 8ED6E9C9
+  3CD9B9DF 0DB9551D E1F0D18A E9623F48 D97E0445 AD902F1C 6A15CC47 A85A47E4
+  D9A8A054 2F10D915 3BF3CF1E 0F15A050 9D94CA9B 4F9AA031 1A2C46FC 0E8DC8FC
+  5FE74704 FA9E6A69 F2DCBB64 D75C6C53 785CC324 3610FE71 229DFD66 D3D99B4B
+  9D2758E1 334E21FF 137F51E1 5EAB
+  	quit
+!
+!
+memory free low-watermark processor 78653
+!
+!
+spanning-tree mode rapid-pvst
+spanning-tree extend system-id
+!
+!
+vlan internal allocation policy ascending
+!
+vlan 30
+ name HR-FINANCE
+!
+vlan 40
+ name SERVERS
+!
+vlan 70
+ name GUEST
+!
+vlan 99
+ name MGMT
+!
+vlan 998
+ name PARKING
+!
+vlan 999
+ name NATIVE
+!
+!
+!
+!
+!
+!
+!
+interface Loopback0
+ ip address 10.10.254.22 255.255.255.255
+ no ip route-cache
+!
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,70,99
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Port-channel2
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,70,99
+ switchport mode trunk
+ switchport nonegotiate
+!
+interface Ethernet0/0
+ description TO-KT-HQ-CSW-01-Gi1/2
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,70,99
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+!
+interface Ethernet0/1
+ description TO-KT-HQ-CSW-01-Gi1/3
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,70,99
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 1 mode active
+!
+interface Ethernet0/2
+ description TO-KT-HQ-CSW-02-Gi1/2
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,70,99
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+!
+interface Ethernet0/3
+ description TO-KT-HQ-CSW-02-Gi1/3
+ switchport trunk encapsulation dot1q
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,40,70,99
+ switchport mode trunk
+ switchport nonegotiate
+ channel-group 2 mode active
+!
+interface Ethernet1/0
+ description TO-HR-PC-01-eth0
+ switchport access vlan 30
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface Ethernet1/1
+ description TO-SRV-01-eth0
+ switchport access vlan 40
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface Ethernet1/2
+ description TO-GUEST-PC-01-eth0
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+!
+interface Ethernet1/3
+ description UNUSED
+ switchport access vlan 998
+ switchport mode access
+ shutdown
+!
+interface Vlan99
+ ip address 10.10.1.133 255.255.255.224
+ no ip route-cache
+!
+ip default-gateway 10.10.1.129
+ip forward-protocol nd
+ip forward-protocol udp
+ip forward-protocol udp tftp
+!
+!
+ip ftp passive
+ip telnet tos C0
+ip telnet comport enable
+ip telnet comport flow level 16
+ip telnet comport receive window 4128
+ip telnet comport disconnect delay 0
+no ip http server
+ip http secure-server
+ip tftp arp-glean
+ip tftp blocksize 512
+ip ssh bulk-mode 131072
+ip ssh stricthostkeycheck accept-new
+!
+no logging btrace
+!
+!
+!
+control-plane
+!
+!
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ exec-timeout 0 0
+ login
+ transport input ssh
+!
+!
+end

@@ -52,9 +52,9 @@ I'm seeking NOC, network support and junior network engineering roles. Six Packe
 
 ## Current project · [KenronTech Corp](kenrontech-corp/)
 
-**Core build and failover testing complete · Lab export pending**
+**Core build, failover testing and export complete · Fresh-import check pending**
 
-I built the core of a simulated enterprise network in Cisco Modeling Labs: two IOSvL2 core switches sharing HSRP gateways, OSPF, and internet access through PAT on one edge router. In [Project 07](kenrontech-corp/07-core-network-build/), all 20 reachability tests from five hosts in five VLANs passed, and gateway, uplink and whole-core failures cost 0 to 11 pings. I'm adding the lab export and running configs next. I'll use the same environment for change requests, incident response and automation.
+I built the core of a simulated enterprise network in Cisco Modeling Labs: two IOSvL2 core switches sharing HSRP gateways, OSPF, and internet access through PAT on one edge router. In [Project 07](kenrontech-corp/07-core-network-build/), all 20 reachability tests from five hosts in five VLANs passed, and gateway, uplink and whole-core failures cost 0 to 11 pings. The running configs and CML lab export are in the project folder. I'll use the same environment for change requests, incident response and automation.
 
 ## Project roadmap
 

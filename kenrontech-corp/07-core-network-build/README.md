@@ -12,6 +12,10 @@ KenronTech Corp is a fictional 130-person IT services company with one office in
 ## Topology
 ![KenronTech Corp high-level design](../design/hld-diagram.png)
 
+The lab as built in CML:
+
+![Project 07 topology in CML](topology.png)
+
 | Device | Hostname | CML image | Role |
 |---|---|---|---|
 | EDGE-01 | KT-HQ-EDGE-01 | IOL | Edge router. DHCP client toward the internet, PAT, OSPF ASBR |
@@ -51,7 +55,7 @@ VLAN 998 (PARKING) holds unused access ports, and VLAN 999 (NATIVE) is the nativ
 | EDGE-01 `E0/0` to CSW-01 `Gi0/0` | 10.10.255.0/30 (.1 and .2) |
 | EDGE-01 `E0/1` to CSW-02 `Gi0/0` | 10.10.255.4/30 (.5 and .6) |
 | EDGE-01 `E0/2` | DHCP from the External Connector (192.168.255.4/24 in this lab) |
-| `Loopback0` | EDGE-01 10.10.254.1, CSW-01 10.10.254.11, CSW-02 10.10.254.12 |
+| `Loopback0` | EDGE-01 10.10.254.1, CSW-01 10.10.254.11, CSW-02 10.10.254.12. ASW-01 has 10.10.254.21 and ASW-02 has 10.10.254.22, but they don't route |
 
 | Host | Switch port | VLAN | Address | Gateway |
 |---|---|---|---|---|
@@ -87,8 +91,8 @@ I built the lab in phases and verified each one before moving on. The dated deta
 
 **Phase F, failover testing (Dec 17).** I ran seven tests. The results are in [Failover testing](#failover-testing) below.
 
-## Key configuration (from my build plan)
-These blocks come from my build plan for Phases C and D, and my verification output matched them. They are not exported running configs. The full running configs for all five devices go in `configs/` when I export them in Phase G.
+## Key configuration
+These blocks come from the running configs I exported from CML on Dec 17. The full configs for all five devices are in [`configs/`](configs/).
 
 On CSW-01, priority 110 and the track decrement go only on the groups this core is Active for. On its standby groups (30, 40, 70), CSW-01 keeps the default priority of 100.
 ```
@@ -101,39 +105,44 @@ interface Vlan10
  standby 10 priority 110
  standby 10 preempt
  standby 10 track 1 decrement 20
- no shutdown
+!
 interface Vlan30
  ip address 10.10.1.66 255.255.255.224
  standby version 2
  standby 30 ip 10.10.1.65
  standby 30 preempt
- no shutdown
 ```
 
-On CSW-01, one `network` statement covers the site block. The router ID comes from `Loopback0`, and hellos go out only on the uplink and `Vlan99`.
+On CSW-01, one `network` statement covers the site block. The router ID is set to the `Loopback0` address, and hellos go out only on the uplink and `Vlan99`.
 ```
 router ospf 1
+ router-id 10.10.254.11
  passive-interface default
  no passive-interface GigabitEthernet0/0
  no passive-interface Vlan99
  network 10.10.0.0 0.0.255.255 area 0
 ```
 
-On EDGE-01, the outside interface uses DHCP, PAT covers the site block, and the default goes into OSPF without `always`.
+On EDGE-01, the outside interface uses DHCP, PAT covers the site block, and the default goes into OSPF without `always`. `E0/0` and `E0/1` both have `ip nat inside`.
 ```
-interface Ethernet0/0
- ip nat inside
-interface Ethernet0/1
- ip nat inside
 interface Ethernet0/2
+ description TO-INTERNET
  ip address dhcp
  ip nat outside
-ip access-list standard NAT-INSIDE
- permit 10.10.0.0 0.0.255.255
-ip nat inside source list NAT-INSIDE interface Ethernet0/2 overload
+ no cdp enable
 !
 router ospf 1
+ router-id 10.10.254.1
+ passive-interface default
+ no passive-interface Ethernet0/0
+ no passive-interface Ethernet0/1
+ network 10.10.0.0 0.0.255.255 area 0
  default-information originate
+!
+ip nat inside source list NAT-INSIDE interface Ethernet0/2 overload
+!
+ip access-list standard NAT-INSIDE
+ 10 permit 10.10.0.0 0.0.255.255
 ```
 
 ## Verification
@@ -180,7 +189,7 @@ Internal round trips were about 2 to 5 ms and internet round trips about 13 to 2
 
 Traceroute shows the gateway split. SALES-PC-01's first hop was 10.10.0.130 (CSW-01), then 10.10.255.1. HR-PC-01's first hop was 10.10.1.67 (CSW-02), then 10.10.255.5. Each first hop is the real SVI address of that VLAN's HSRP Active core. A router sends time exceeded from its own interface address, so traceroute never shows the VIP.
 
-I haven't exported the lab or tested importing it into a fresh CML lab yet. That check is part of Phase G.
+I exported the lab from CML on Dec 17 as [kenrontech-core.yaml](kenrontech-core.yaml). I haven't tested importing it into a fresh CML lab yet.
 
 ## Failover testing
 During every test, SALES-PC-01 ran a continuous ping to 8.8.8.8 at about one ping per second, so lost pings roughly equal seconds of outage. I restored the baseline before each next test and ran them in the order T1, T2, T3, T4, T5, T7, T6.
@@ -222,7 +231,7 @@ A core that dies silently sends no resign, so in T5 CSW-02 waited out the 10 s h
 Right after `no shutdown` on ASW-01 `Po1`, `show etherchannel summary` showed `Po1(SD)` with both members (D). A second check showed `Po1(SU)` with both members (P) and `Po1` back as Root FWD.
 
 ### Access switch management had no return path (C4)
-Both access switches had `Vlan99` up and could ping the VIP, but EDGE-01 got 0/5 to 10.10.1.132 and 10.10.1.133. The request arrived, but the reply had no route back off the management subnet. IOS ignores `ip default-gateway` while IP routing is on. I fixed both access switches so 10.10.1.129 works as the gateway, and EDGE-01 then pinged both.
+Both access switches had `Vlan99` up and could ping the VIP, but EDGE-01 got 0/5 to 10.10.1.132 and 10.10.1.133. The request arrived, but the reply had no route back off the management subnet. IOS ignores `ip default-gateway` while IP routing is on. I turned off IP routing on both access switches with `no ip routing`, so `ip default-gateway 10.10.1.129` took effect, and EDGE-01 then pinged both.
 
 ### EDGE-01 rejected a mixed interface range
 EDGE-01 rejected `interface range Ethernet0/3, Serial1/0 - 3`, so the `description` and `shutdown` lines after it ran in global config. I configured `Ethernet0/3` and `range Serial1/0 - 3` separately.
@@ -248,6 +257,9 @@ These are the changes I'd make outside the lab:
 | README.md | This documentation |
 | build-notes.md | Dated build notes for Phases A to E |
 | failover-tests.md | Phase F failover tests, expected results and findings |
+| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 17 |
+| kenrontech-core.yaml | CML lab export with all 11 nodes, links and configs |
+| topology.png | Screenshot of the lab in CML |
 
 ## Previous project
 [Project 06: EtherChannel + HSRP Gateway Redundancy](../../tier-02-routing-redundancy/06-etherchannel-hsrp/)

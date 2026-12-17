@@ -67,18 +67,18 @@ EDGE-01 rejected one line of the base config: `interface range Ethernet0/3, Seri
 
 ### What I built
 I built Phase C in these steps:
-1. **C1, routed uplinks.** /30 links from EDGE-01 `E0/0` (10.10.255.1) to CSW-01 `Gi0/0` (.2) and from EDGE-01 `E0/1` (10.10.255.5) to CSW-02 `Gi0/0` (.6). On the cores this needs `ip routing` and `no switchport`. The CSW-01 side from my build plan:
+1. **C1, routed uplinks.** /30 links from EDGE-01 `E0/0` (10.10.255.1) to CSW-01 `Gi0/0` (.2) and from EDGE-01 `E0/1` (10.10.255.5) to CSW-02 `Gi0/0` (.6). On the cores `Gi0/0` needs `no switchport`. The CSW-01 side from the exported running config:
 
    ```
-   ip routing
-   interface g0/0
+   interface GigabitEthernet0/0
+    description TO-KT-HQ-EDGE-01-E0/0
     no switchport
     ip address 10.10.255.2 255.255.255.252
-    no shutdown
+    negotiation auto
    ```
 
 2. **C2, SVIs and HSRP.** SVIs for VLANs 10, 20, 30, 40, 70 and 99 on both cores. The first three usable addresses in each subnet are the VIP, CSW-01 and CSW-02. HSRPv2 uses the VLAN ID as the group number, preempt on every group and priority 110 on the Active core. Track 1 follows each core's own `Gi0/0` with a decrement of 20 on that core's Active groups. The standby groups keep the default 100.
-3. **C3, OSPF.** Process 1, area 0, router ID from `Loopback0` (EDGE-01 10.10.254.1, CSW-01 .11, CSW-02 .12). OSPF uses `passive-interface default`, with hellos only on the routed uplinks and the `Vlan99` SVI between the cores. The plan used one `network 10.10.0.0 0.0.255.255 area 0` statement.
+3. **C3, OSPF.** Process 1, area 0, with `router-id` set to each `Loopback0` address (EDGE-01 10.10.254.1, CSW-01 .11, CSW-02 .12). OSPF uses `passive-interface default`, with hellos only on the routed uplinks and the `Vlan99` SVI between the cores. The plan used one `network 10.10.0.0 0.0.255.255 area 0` statement.
 4. **C4, switch management.** `Vlan99` SVIs on ASW-01 (10.10.1.132) and ASW-02 (10.10.1.133), with 10.10.1.129 (the VLAN 99 VIP) as the gateway.
 
 ### How I verified it
@@ -100,7 +100,7 @@ I built Phase C in these steps:
 | C5 access to core | `ping 10.10.254.1` from ASW-01 and ASW-02 | 5/5 each |
 
 ### What went wrong or surprised me
-- **C4 had no return path.** The access switches could reach their own gateway, but EDGE-01's pings to .132 and .133 failed. The request arrived, but the reply had nowhere to go, because the access switch had only its connected route. IOS ignores `ip default-gateway` while IP routing is on. I fixed both access switches so 10.10.1.129 became the working gateway, and EDGE-01 then reached both.
+- **C4 had no return path.** The access switches could reach their own gateway, but EDGE-01's pings to .132 and .133 failed. The request arrived, but the reply had nowhere to go, because the access switch had only its connected route. IOS ignores `ip default-gateway` while IP routing is on. I turned off IP routing on both access switches with `no ip routing`, so `ip default-gateway 10.10.1.129` took effect, and EDGE-01 then reached both.
 - **Two next hops is ECMP.** EDGE-01 installs both paths to each VLAN subnet at [110/11] and uses both. A floating static route is different. It is a backup with a higher AD that stays out of the table until it's needed.
 - **The wipe cost a rebuild of two phases.** Every config had to go back on and pass its checks again before Phase C could start.
 
@@ -173,7 +173,7 @@ These are the lessons from Phases A to E:
 - Put `cdp run` in the base config for CML images.
 - When an `interface range` line fails, the lines after it land in global config.
 - Read a trunk allowed list as the switch will. `10-40` is a range, not a list.
-- IOS ignores `ip default-gateway` while IP routing is on.
+- IOS ignores `ip default-gateway` while IP routing is on. A Layer 2 switch needs `no ip routing` for its default gateway to work.
 - AD 254 makes a DHCP default a fallback that any other default beats.
 - Without `always`, losing the uplink pulls the default from the cores instead of black-holing traffic at EDGE-01.
 - Unplugged IOL ports stay up/up, so failover tests use `shutdown`. See [Failover tests](failover-tests.md).
