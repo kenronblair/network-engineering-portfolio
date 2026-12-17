@@ -14,20 +14,20 @@ KenronTech Corp is a fictional 130-person IT services company with one headquart
 
 ## Roadmap
 
-**Planned work in execution order.** Project numbers stay fixed. I’ll collect incidents for Project 10 as they occur and publish the casebook after the monitoring tests. Changes to the campus after Project 07 will follow change requests. Expansion labs will use separate environments or copies of the baseline.
+**Planned work in execution order.** Project numbers stay fixed. I’ll start with guest isolation on VLAN 70 and use a Python inventory check to verify the intended management VLAN for both access switches. I’ll collect incidents for Project 10 as they occur and publish the casebook after the monitoring tests. Changes to the campus after Project 07 will follow change requests. Expansion labs will use separate environments or copies of the baseline.
 
 | ID | Project | Evidence I plan to publish |
 |---|---|---|
 | 08 | Security Hardening | Map departmental requirements to ACLs, SSH-only management, local AAA, port security and DHCP snooping. Publish a change request, rollback steps, allowed and denied test cases, and a before-and-after compliance summary. |
-| 09 | Network Services and Linux Administration | Document Linux addressing, routing, systemd dependencies, DHCP, DNS, NTP, centralized syslog and SNMP. Include a runbook and a service recovery test. |
 | 12 | Network Automation Toolkit | Build netops-toolkit as a standalone repository with structured inventory, scheduled backups, sanitized Git diffs, compliance checks, API integration and an Ansible change with rollback. Include dependency management, error handling, logging, unit tests, JSON/CSV reports and serial versus concurrent runtime measurements. |
+| 09 | Network Services and Linux Administration | Document Linux addressing, routing, systemd dependencies, DHCP, DNS, NTP, centralized syslog and SNMP. Include a runbook and a service recovery test. |
 | 11 | Network Monitoring Stack | Use Zabbix or LibreNMS with Grafana, SNMP and syslog. Repeat Project 07 failures and compare availability, latency, packet loss and utilization with baseline values. Report mean time to detect and restore, plus actionable and false alerts. |
-| 10 | NOC Troubleshooting Casebook | Collect cases throughout the build. Cover VLAN assignment, trunks, OSPF, gateway redundancy, DHCP, DNS, default routing, MTU, intermittent loss and Linux networking. Annotate lab captures of ARP, DNS, DHCP, TCP and ICMP in Wireshark. Record impact, symptoms, hypothesis, evidence, cause, fix, validation, prevention and time to restore. |
-| 13 | Dual-ISP BGP Edge | Extend a lab copy to dual stack. Compare eBGP and iBGP, autonomous systems, path selection, local preference, AS-path prepending, filtering and default origination. Measure provider failover and recovery for both address families. |
 | 15 | Network CI Pipeline | Use GitHub Actions and Batfish to check proposed configurations against reachability requirements. Publish a passing change and a rejected regression with the test report. |
 | 16 | AWS VPC with Terraform | Model public and private subnets, routes and security groups. Document connectivity checks, cost assumptions, repeatable deployment and teardown. |
+| 17 | AI-Assisted Incident Triage | Use redacted lab logs and show output to draft tickets. Compare the read-only assistant’s drafts with recorded incidents from Project 10 as I collect them. Test permission boundaries, flag unsupported conclusions and record reviewer corrections. |
+| 10 | NOC Troubleshooting Casebook | Collect cases throughout the build. Cover VLAN assignment, trunks, OSPF, gateway redundancy, DHCP, DNS, default routing, MTU, intermittent loss and Linux networking. Annotate lab captures of ARP, DNS, DHCP, TCP and ICMP in Wireshark. Record impact, symptoms, hypothesis, evidence, cause, fix, validation, prevention and time to restore. |
+| 13 | Dual-ISP BGP Edge | Extend a lab copy to dual stack. Compare eBGP and iBGP, autonomous systems, path selection, local preference, AS-path prepending, filtering and default origination. Measure provider failover and recovery for both address families. |
 | 14 | Firewall and Site-to-Site VPN | Document ASAv policy, NAT and IPsec with a traffic matrix, tunnel recovery evidence and rollback plan. |
-| 17 | AI-Assisted Incident Triage | Use redacted lab logs and show output to draft tickets. Compare drafts with the casebook, flag unsupported conclusions and record reviewer corrections. |
 | 18 | Data Center Leaf-Spine Architecture | Model a separate KenronTech data center lab with a BGP underlay, ECMP and a VXLAN/EVPN overlay. Diagram east-west paths, estimate capacity and measure convergence after link and spine failures. |
 | 19 | Multi-Vendor Network Automation | Extend the toolkit across at least two platforms selected from Cisco IOS, Arista EOS, Juniper Junos and FRRouting on Linux. Normalize interface and route data, test vendor differences and publish comparable reports. |
 
