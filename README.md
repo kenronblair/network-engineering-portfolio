@@ -68,7 +68,7 @@ Start with guest isolation (08) and a Python inventory check (12). After cloud d
 | ID | Project | Focus |
 |---|---|---|
 | 08 | Security Hardening | Access policy and rollback |
-| 12 | Network Automation Toolkit | Python, Netmiko and Ansible |
+| 12 | [Network Automation Toolkit](https://github.com/kenronblair/netops-toolkit) | JSON and YAML inventory checks in Python. Netmiko and Ansible planned. |
 | 09 | Network Services and Linux Administration | Ubuntu operations and recovery |
 | 11 | Network Monitoring Stack | Alert quality and recovery metrics |
 | 15 | Network CI Pipeline | Automated pre-change validation |
