@@ -10,6 +10,7 @@ I'm seeking NOC, network support and junior network engineering roles. Six Packe
 | Project | What I tested |
 | --- | --- |
 | [KenronTech core network (CML)](kenrontech-corp/07-core-network-build/) | Ran seven failover tests on Cisco IOS in CML. Losing a whole core switch cost 11 pings, but one dead bundle member cost 82 because LACP held it until its 90 s timeout. |
+| [NetOps Toolkit](https://github.com/kenronblair/netops-toolkit) | The Python CLI separates invalid inventory records from VLAN, SSH and Telnet policy violations. Its 49 pytest cases include 10 CLI tests for logging, reports, exit codes and error handling. |
 | [EtherChannel and HSRP](tier-02-routing-redundancy/06-etherchannel-hsrp/) | Tested five failure scenarios. When Sales lost internet access but IT stayed online, I traced the outage to an active gateway that had lost its upstream route. |
 | [OSPF routing](tier-02-routing-redundancy/04-ospf-multirouter/) | Verified two equal-cost paths across a four-router ring, then tested how routing changed when a link failed and recovered. |
 | [Inter-VLAN routing](tier-01-foundation/03-intervlan-routing/) | Traced a connectivity problem to a mismatch between VLAN membership and IP subnet assignment. |
@@ -18,7 +19,7 @@ I'm seeking NOC, network support and junior network engineering roles. Six Packe
 
 ![Project 06 campus topology with one edge router, two distribution switches and two access switches](tier-02-routing-redundancy/06-etherchannel-hsrp/06-etherchannel-hsrp.png)
 
-**Why did Sales lose connectivity while IT stayed online?** When DSW1 lost its uplink, it continued serving as the active gateway for Sales. IT used DSW2 and remained connected. During the simulated outage, 30 of 48 pings from a Sales PC failed (62.5%). I added HSRP interface tracking and a backup OSPF path, then verified recovery.
+**Sales outage during uplink failure.** When DSW1 lost its uplink, it continued serving as the active gateway for Sales. IT used DSW2 and remained connected. During the simulated outage, 30 of 48 pings from a Sales PC failed (62.5%). I added HSRP interface tracking and a backup OSPF path, then verified recovery.
 
 [Incident report](tier-02-routing-redundancy/06-etherchannel-hsrp/incident-report-uplink-blackhole.md) · [Change and rollback plan](tier-02-routing-redundancy/06-etherchannel-hsrp/change-request-hsrp-tracking.md) · [Test results and simulator limitations](tier-02-routing-redundancy/06-etherchannel-hsrp/)
 
@@ -60,15 +61,15 @@ I built the core of a simulated enterprise network in Cisco Modeling Labs: two I
 
 [KenronTech roadmap and planned deliverables](kenrontech-corp/README.md#roadmap)
 
-Start with guest isolation (08) and a Python inventory check (12). After cloud deployment, extend incident triage (17) with a read-only AI assistant and test its permissions and accuracy before considering any automated actions.
+Project 12 now checks local inventories. Next I’ll compare the policy with live CML switch settings, then test guest isolation on VLAN 70 in Project 08.
 
 <details>
 <summary>Planned work in execution order</summary>
 
 | ID | Project | Focus |
 |---|---|---|
+| 12 | [NetOps Toolkit](https://github.com/kenronblair/netops-toolkit) | Published inventory validation, policy checks, JSON and CSV reports, and automated tests. Live collection is planned. |
 | 08 | Security Hardening | Access policy and rollback |
-| 12 | [Network Automation Toolkit](https://github.com/kenronblair/netops-toolkit) | JSON and YAML inventory checks in Python. Netmiko and Ansible planned. |
 | 09 | Network Services and Linux Administration | Ubuntu operations and recovery |
 | 11 | Network Monitoring Stack | Alert quality and recovery metrics |
 | 15 | Network CI Pipeline | Automated pre-change validation |

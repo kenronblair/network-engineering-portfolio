@@ -14,12 +14,12 @@ KenronTech Corp is a fictional 130-person IT services company with one headquart
 
 ## Roadmap
 
-**Planned work in execution order.** Project numbers stay fixed. I’ll start with guest isolation on VLAN 70 and use a Python inventory check to verify the intended management VLAN for both access switches. I’ll collect incidents for Project 10 as they occur and publish the casebook after the monitoring tests. Changes to the campus after Project 07 will follow change requests. Expansion labs will use separate environments or copies of the baseline.
+**Current work and next steps.** Project 12 checks inventory files. The next step is to collect management settings from both CML access switches and compare them with the policy. Project 08 follows with guest isolation on VLAN 70. Campus changes will include verification and rollback steps.
 
 | ID | Project | Evidence I plan to publish |
 |---|---|---|
+| 12 | [NetOps Toolkit](https://github.com/kenronblair/netops-toolkit) | Published a local JSON and YAML inventory checker, configurable policy, logs, JSON and CSV reports, and 49 tests. Planned work includes read-only SSH collection, sanitized configuration diffs and an Ansible change with rollback. |
 | 08 | Security Hardening | Map departmental requirements to ACLs, SSH-only management, local AAA, port security and DHCP snooping. Publish a change request, rollback steps, allowed and denied test cases, and a before-and-after compliance summary. |
-| 12 | [Network Automation Toolkit](https://github.com/kenronblair/netops-toolkit) | The Python CLI validates JSON and YAML inventories and checks VLAN, SSH and Telnet policy. Planned work includes scheduled backups, sanitized Git diffs, API integration and an Ansible change with rollback. Include dependency management, error handling, logging, unit tests, JSON/CSV reports and serial versus concurrent runtime measurements. |
 | 09 | Network Services and Linux Administration | Document Linux addressing, routing, systemd dependencies, DHCP, DNS, NTP, centralized syslog and SNMP. Include a runbook and a service recovery test. |
 | 11 | Network Monitoring Stack | Use Zabbix or LibreNMS with Grafana, SNMP and syslog. Repeat Project 07 failures and compare availability, latency, packet loss and utilization with baseline values. Report mean time to detect and restore, plus actionable and false alerts. |
 | 15 | Network CI Pipeline | Use GitHub Actions and Batfish to check proposed configurations against reachability requirements. Publish a passing change and a rejected regression with the test report. |

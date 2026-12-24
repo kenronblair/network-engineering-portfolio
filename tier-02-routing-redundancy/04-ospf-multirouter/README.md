@@ -52,7 +52,7 @@ interface GigabitEthernet0/1
  ip address 10.0.0.14 255.255.255.252
 ```
 
-Each router's OSPF process is locally significant — `router ospf 1` does not need to match between routers, only the **area number** does. Full configs for all four routers are in [`configs/`](./configs).
+Each router's OSPF process is locally significant — `router ospf 1` does not need to match between routers, only the **area number** does. Router configurations are available for [R1](R1_running-config.txt), [R2](R2_running-config.txt), [R3](R3_running-config.txt), [R4](R4_running-config.txt).
 
 ## OSPF Network Type: Broadcast vs. Point-to-Point
 
