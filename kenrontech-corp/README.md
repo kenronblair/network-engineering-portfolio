@@ -18,7 +18,7 @@ KenronTech Corp is a fictional 130-person IT services company with one headquart
 
 | ID | Project | Evidence I plan to publish |
 |---|---|---|
-| 12 | [NetOps Toolkit](https://github.com/kenronblair/netops-toolkit) | Published a local JSON and YAML inventory checker, configurable policy, logs, JSON and CSV reports, and 49 tests. Planned work includes read-only SSH collection, sanitized configuration diffs and an Ansible change with rollback. |
+| 12 | [NetOps Toolkit](https://github.com/kenronblair/netops-toolkit) | Published a local JSON and YAML inventory checker, VLAN and protocol checks, logging and 39 tests. Planned work includes read-only SSH collection, sanitized configuration diffs and an Ansible change with rollback. |
 | 08 | Security Hardening | Map departmental requirements to ACLs, SSH-only management, local AAA, port security and DHCP snooping. Publish a change request, rollback steps, allowed and denied test cases, and a before-and-after compliance summary. |
 | 09 | Network Services and Linux Administration | Document Linux addressing, routing, systemd dependencies, DHCP, DNS, NTP, centralized syslog and SNMP. Include a runbook and a service recovery test. |
 | 11 | Network Monitoring Stack | Use Zabbix or LibreNMS with Grafana, SNMP and syslog. Repeat Project 07 failures and compare availability, latency, packet loss and utilization with baseline values. Report mean time to detect and restore, plus actionable and false alerts. |
