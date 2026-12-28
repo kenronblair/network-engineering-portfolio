@@ -4,7 +4,7 @@
 > **Tech:** LACP EtherChannel · HSRPv2 with object tracking · Rapid PVST+ · OSPF area 0 · DHCP client and PAT on the edge · 802.1Q trunking · Alpine Linux hosts
 > **Results:** Phases A to G passed between Dec 13 and Dec 17, 2026. All 20 reachability tests from five hosts in five VLANs got 4/4 replies. Gateway, uplink and whole-core failures cost 0 to 11 lost pings at about one ping per second. The worst result was 82 lost pings when one LACP member failed silently, explained below. A Dec 28 retest lost 80 of 150 with normal LACP and 2 of 150 with fast LACP.
 >
-> [Build notes](build-notes.md) · [Failover tests](failover-tests.md) · [LACP rate test](lacp-rate-test.md)
+> [Build notes](build-notes.md) · [Failover tests](failover-tests.md) · [LACP rate test](lacp-rate-test.md) · [HSRP timer test](hsrp-timer-test.md)
 
 ## Scenario
 KenronTech Corp is a fictional 130-person IT services company with one office in Queens, NY. Project 07 builds its campus core from the design docs: five VLANs for users and servers, a management VLAN, redundant gateways, OSPF and internet access through one edge router.
@@ -249,7 +249,7 @@ All five devices came up with blank configs. I rebuilt Phases A and B from the b
 ## What I'd do in production
 These are the changes I'd make outside the lab:
 - `lacp rate fast` on both ends of every bundle, so a dead member leaves in about 3 s instead of 90 s. The lab has it on the access switches only, because the IOSvL2 core image didn't accept the command.
-- Faster HSRP timers or BFD, so a silent core failure costs less than the 10 s hold time. I planned an optional rerun with HSRP timers 1 and 3 but didn't run it, so I have no measured number yet.
+- Faster HSRP timers or BFD, so a silent core failure costs less than the 10 s hold time. I tested timers 1 and 3 on Dec 28 and lost 3 of 150 pings, against 9 of 150 with the defaults. Both cores now use them. See the [HSRP timer test](hsrp-timer-test.md). BFD is not tested.
 - Track the default route instead of the `Gi0/0` interface, so an upstream failure that leaves the interface up still moves the gateway.
 - The Guest ACL from decision 5, so VLAN 70 can't reach internal hosts. This is Project 08.
 
@@ -261,7 +261,9 @@ These are the changes I'd make outside the lab:
 | failover-tests.md | Phase F failover tests, expected results and findings |
 | lacp-rate-test.md | Dec 28 retest of T1 with normal and fast LACP |
 | lacp-rate-test/ | Screenshots from the LACP rate test |
-| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 17, before the LACP rate change |
+| hsrp-timer-test.md | Dec 28 retest of T5 with default and fast HSRP timers |
+| hsrp-timer-test/ | Screenshots from the HSRP timer test |
+| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 17, before the LACP rate and HSRP timer changes |
 | kenrontech-core.yaml | CML lab export with all 11 nodes, links and configs |
 | topology.png | Screenshot of the lab in CML |
 

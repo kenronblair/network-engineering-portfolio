@@ -221,9 +221,10 @@ A stopped node sends no resign. CSW-02 only knows CSW-01 is gone when the 10 s H
 
 Faster HSRP timers (for example `standby 10 timers 1 3`) or BFD would shorten the gap.
 
+**Update, Dec 28:** I repeated T5 with 150 pings per run. The default timers lost 9 and timers 1 and 3 lost 3. Both cores now use the fast timers. See the [HSRP timer test](hsrp-timer-test.md).
+
 ## Not tested
-Two checks from the plan were not run:
-- The optional rerun of T5 with HSRP timers 1 and 3.
+The optional rerun of T5 with HSRP timers 1 and 3 was done later, on Dec 28. One check from the plan was not run:
 - T3's Layer 2 path through CSW-01. ASW-01 `Po1` was still down from T2, so frames went straight up `Po2` to CSW-02 and never crossed the core bundle.
 
-[README](README.md) · [Build notes](build-notes.md) · [LACP rate test](lacp-rate-test.md)
+[README](README.md) · [Build notes](build-notes.md) · [LACP rate test](lacp-rate-test.md) · [HSRP timer test](hsrp-timer-test.md)
