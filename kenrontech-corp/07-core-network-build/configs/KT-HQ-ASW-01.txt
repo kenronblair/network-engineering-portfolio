@@ -1,8 +1,8 @@
 Building configuration...
 
-Current configuration : 6177 bytes
+Current configuration : 6241 bytes
 !
-! Last configuration change at 20:01:10 UTC Thu Dec 17 2026
+! Last configuration change at 21:20:15 UTC Mon Dec 28 2026
 !
 version 26.2
 service timestamps debug datetime msec year
@@ -146,6 +146,7 @@ interface Ethernet0/0
  switchport mode trunk
  switchport nonegotiate
  channel-group 1 mode active
+ lacp rate fast
 !
 interface Ethernet0/1
  description TO-KT-HQ-CSW-01-Gi1/1
@@ -155,6 +156,7 @@ interface Ethernet0/1
  switchport mode trunk
  switchport nonegotiate
  channel-group 1 mode active
+ lacp rate fast
 !
 interface Ethernet0/2
  description TO-KT-HQ-CSW-02-Gi1/0
@@ -164,6 +166,7 @@ interface Ethernet0/2
  switchport mode trunk
  switchport nonegotiate
  channel-group 2 mode active
+ lacp rate fast
 !
 interface Ethernet0/3
  description TO-KT-HQ-CSW-02-Gi1/1
@@ -173,6 +176,7 @@ interface Ethernet0/3
  switchport mode trunk
  switchport nonegotiate
  channel-group 2 mode active
+ lacp rate fast
 !
 interface Ethernet1/0
  description TO-SALES-PC-01-eth0

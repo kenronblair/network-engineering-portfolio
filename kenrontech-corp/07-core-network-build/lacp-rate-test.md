@@ -87,7 +87,7 @@ To roll back, use `no lacp rate fast` on the same range.
 - **One direction only.** The cores still use the slow timeout. If an access switch port fails and the core port stays up, the core can take up to 90 s to notice.
 - **Fast rate is less forgiving.** A switch that is too busy to send LACPDUs for 3 s can lose a healthy member.
 - **The lab makes this failure worse.** On physical links, losing the link normally takes both ends down, and the switch removes the member without waiting for LACP. Fast rate matters when a link dies but the port stays up, such as through a media converter.
-- **Configs not exported again yet.** The files in [configs/](configs/) and the CML export are from Dec 17, before this change.
+- **Configs updated.** The files in [configs/](configs/) and the CML export are from Dec 28 and include this change. They also include the later [HSRP timer change](hsrp-timer-test.md).
 
 ## Captures
 All screenshots are in [lacp-rate-test/](lacp-rate-test/). The file number shows the stage: 00 to 06 baseline, 10 to 17 normal run, 20 to 27 fast run, 30 to 34 final state.

@@ -92,7 +92,7 @@ I built the lab in phases and verified each one before moving on. The dated deta
 **Phase F, failover testing (Dec 17).** I ran seven tests. The results are in [Failover testing](#failover-testing) below.
 
 ## Key configuration
-These blocks come from the running configs I exported from CML on Dec 17. The full configs for all five devices are in [`configs/`](configs/).
+These blocks come from the running configs I exported from CML on Dec 17. The full configs for all five devices are in [`configs/`](configs/). I exported those again on Dec 28, so they also have `lacp rate fast` on the access switch uplinks and HSRP `timers 1 3` on both cores.
 
 On CSW-01, priority 110 and the track decrement go only on the groups this core is Active for. On its standby groups (30, 40, 70), CSW-01 keeps the default priority of 100.
 ```
@@ -189,7 +189,7 @@ Internal round trips were about 2 to 5 ms and internet round trips about 13 to 2
 
 Traceroute shows the gateway split. SALES-PC-01's first hop was 10.10.0.130 (CSW-01), then 10.10.255.1. HR-PC-01's first hop was 10.10.1.67 (CSW-02), then 10.10.255.5. Each first hop is the real SVI address of that VLAN's HSRP Active core. A router sends time exceeded from its own interface address, so traceroute never shows the VIP.
 
-I exported the lab from CML on Dec 17 as [kenrontech-core.yaml](kenrontech-core.yaml). On Dec 17 I imported it into a fresh CML lab, and it worked.
+I exported the lab from CML as [kenrontech-core.yaml](kenrontech-core.yaml). I imported the Dec 17 version into a fresh CML lab, and it worked. The current file is from Dec 28, after the LACP rate and HSRP timer changes. I haven't tested an import of that version yet.
 
 ## Failover testing
 During every test, SALES-PC-01 ran a continuous ping to 8.8.8.8 at about one ping per second, so lost pings roughly equal seconds of outage. I restored the baseline before each next test and ran them in the order T1, T2, T3, T4, T5, T7, T6.
@@ -263,7 +263,7 @@ These are the changes I'd make outside the lab:
 | lacp-rate-test/ | Screenshots from the LACP rate test |
 | hsrp-timer-test.md | Dec 28 retest of T5 with default and fast HSRP timers |
 | hsrp-timer-test/ | Screenshots from the HSRP timer test |
-| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 17, before the LACP rate and HSRP timer changes |
+| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 28, after the LACP rate and HSRP timer changes |
 | kenrontech-core.yaml | CML lab export with all 11 nodes, links and configs |
 | topology.png | Screenshot of the lab in CML |
 

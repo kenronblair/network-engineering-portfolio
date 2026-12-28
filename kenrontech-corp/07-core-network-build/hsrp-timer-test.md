@@ -63,7 +63,7 @@ To roll back one group, use `no standby 10 timers` on its VLAN interface.
 - **Fast timers are less forgiving.** If a busy switch misses hellos for 3 s, the backup takes over when nothing is wrong.
 - **Recovery with fast timers wasn't measured.** The 0 of 181 result used the default timers.
 - **VLAN 10 only.** The ping came from SALES-PC-01. I didn't run one from the other VLANs.
-- **Configs not exported again yet.** The files in [configs/](configs/) are from Dec 17, before this change.
+- **Configs updated.** The files in [configs/](configs/) and the CML export are from Dec 28 and include this change.
 
 ## Captures
 Screenshots are in [hsrp-timer-test/](hsrp-timer-test/): 00 to 02 baseline, 10 to 12 default timers and recovery, 18 to 21 fast timers, 30 final state.
