@@ -189,7 +189,7 @@ Internal round trips were about 2 to 5 ms and internet round trips about 13 to 2
 
 Traceroute shows the gateway split. SALES-PC-01's first hop was 10.10.0.130 (CSW-01), then 10.10.255.1. HR-PC-01's first hop was 10.10.1.67 (CSW-02), then 10.10.255.5. Each first hop is the real SVI address of that VLAN's HSRP Active core. A router sends time exceeded from its own interface address, so traceroute never shows the VIP.
 
-I exported the lab from CML as [kenrontech-core.yaml](kenrontech-core.yaml). I imported the Dec 17 version into a fresh CML lab, and it worked. The current file is from Dec 28, after the LACP rate and HSRP timer changes. I haven't tested an import of that version yet.
+I exported the lab from CML as [kenrontech-core.yaml](kenrontech-core.yaml). The current file is from Dec 28, after the LACP rate and HSRP timer changes. I imported both this version and the earlier Dec 17 one into CML, and both worked.
 
 ## Failover testing
 During every test, SALES-PC-01 ran a continuous ping to 8.8.8.8 at about one ping per second, so lost pings roughly equal seconds of outage. I restored the baseline before each next test and ran them in the order T1, T2, T3, T4, T5, T7, T6.
