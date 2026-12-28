@@ -203,6 +203,8 @@ When the IOSvL2 end shut `Gi1/0`, the IOL port on ASW-01 stayed up/up. ASW-01 ke
 
 The fix is `lacp rate fast` on the bundle members, which drops a dead member in about 3 s instead of 90 s.
 
+**Update, Dec 28:** I repeated T1 with 150 pings per run. Normal LACP lost 80 and fast LACP lost 2. Both access switches now use the fast rate. See the [LACP rate test](lacp-rate-test.md).
+
 ### 2. OSPF pulled the dead path before the dead timer
 In T4 the test plan expected EDGE-01's IOL port to stay up. EDGE-01 would then keep the path through CSW-01 until the 40 s dead timer and lose return traffic hashed to it.
 
@@ -224,4 +226,4 @@ Two checks from the plan were not run:
 - The optional rerun of T5 with HSRP timers 1 and 3.
 - T3's Layer 2 path through CSW-01. ASW-01 `Po1` was still down from T2, so frames went straight up `Po2` to CSW-02 and never crossed the core bundle.
 
-[README](README.md) · [Build notes](build-notes.md)
+[README](README.md) · [Build notes](build-notes.md) · [LACP rate test](lacp-rate-test.md)

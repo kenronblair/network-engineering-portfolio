@@ -2,9 +2,9 @@
 
 > **At a glance:** The core network for KenronTech Corp, built on Cisco IOS images in Cisco Modeling Labs (CML-Free 2.11). Two Layer 3 core switches share every user gateway. Losing one cable, uplink bundle, core uplink or core switch doesn't cut users off from the internet.
 > **Tech:** LACP EtherChannel · HSRPv2 with object tracking · Rapid PVST+ · OSPF area 0 · DHCP client and PAT on the edge · 802.1Q trunking · Alpine Linux hosts
-> **Results:** Phases A to G passed between Dec 13 and Dec 17, 2026. All 20 reachability tests from five hosts in five VLANs got 4/4 replies. Gateway, uplink and whole-core failures cost 0 to 11 lost pings at about one ping per second. The worst result was 82 lost pings when one LACP member failed silently, explained below.
+> **Results:** Phases A to G passed between Dec 13 and Dec 17, 2026. All 20 reachability tests from five hosts in five VLANs got 4/4 replies. Gateway, uplink and whole-core failures cost 0 to 11 lost pings at about one ping per second. The worst result was 82 lost pings when one LACP member failed silently, explained below. A Dec 28 retest lost 80 of 150 with normal LACP and 2 of 150 with fast LACP.
 >
-> [Build notes](build-notes.md) · [Failover tests](failover-tests.md)
+> [Build notes](build-notes.md) · [Failover tests](failover-tests.md) · [LACP rate test](lacp-rate-test.md)
 
 ## Scenario
 KenronTech Corp is a fictional 130-person IT services company with one office in Queens, NY. Project 07 builds its campus core from the design docs: five VLANs for users and servers, a management VLAN, redundant gateways, OSPF and internet access through one edge router.
@@ -221,6 +221,8 @@ CDP had to be on before I could check cabling with `show cdp neighbors`, so `cdp
 ### IOL ports stay up/up
 An unplugged IOL port stays up/up, where IOSvL2 shows down/down like real hardware. So every failover test uses `shutdown` instead of deleting a link. IOL ports also stay up when the far end shuts down, and that caused the T1 loss. ASW-01 never saw its `E0/0` go down, so LACP kept it in the bundle until the slow timeout (about 90 s). The flows hashed to that member lost 82 of 173 pings. After LACP suspended `E0/0`, `Po1` cost rose from 56 to 100. ASW-01's root port then moved to `Po2` (root cost 56 + 3 = 59). The tracker expected 0 lost and no STP change.
 
+On Dec 28 I repeated the test with fast LACP on ASW-01 and lost 2 of 150 pings, against 80 of 150 with normal LACP. I then set `lacp rate fast` on every uplink of both access switches. The method, results and tradeoffs are in the [LACP rate test](lacp-rate-test.md).
+
 ### OSPF didn't wait for the dead timer in T4
 EDGE-01 `E0/0` stayed up/up when CSW-01 shut `Gi0/0`. The test plan expected EDGE-01 to keep the path through 10.10.255.2 for up to 40 s. EDGE-01 dropped that path at once instead. CSW-01 flooded a new router LSA without the EDGE-01 link through CSW-02, and EDGE-01 ran SPF on it. The 3 lost pings came from the HSRP handover. CSW-02 preempts only after it hears a hello at priority 90, and hellos go out every 3 s.
 
@@ -246,7 +248,7 @@ All five devices came up with blank configs. I rebuilt Phases A and B from the b
 
 ## What I'd do in production
 These are the changes I'd make outside the lab:
-- `lacp rate fast` on both ends of every bundle, so a dead member leaves in about 3 s instead of 90 s.
+- `lacp rate fast` on both ends of every bundle, so a dead member leaves in about 3 s instead of 90 s. The lab has it on the access switches only, because the IOSvL2 core image didn't accept the command.
 - Faster HSRP timers or BFD, so a silent core failure costs less than the 10 s hold time. I planned an optional rerun with HSRP timers 1 and 3 but didn't run it, so I have no measured number yet.
 - Track the default route instead of the `Gi0/0` interface, so an upstream failure that leaves the interface up still moves the gateway.
 - The Guest ACL from decision 5, so VLAN 70 can't reach internal hosts. This is Project 08.
@@ -257,7 +259,9 @@ These are the changes I'd make outside the lab:
 | README.md | This documentation |
 | build-notes.md | Dated build notes for Phases A to E |
 | failover-tests.md | Phase F failover tests, expected results and findings |
-| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 17 |
+| lacp-rate-test.md | Dec 28 retest of T1 with normal and fast LACP |
+| lacp-rate-test/ | Screenshots from the LACP rate test |
+| configs/ | Running configs for EDGE-01, CSW-01, CSW-02, ASW-01 and ASW-02, exported Dec 17, before the LACP rate change |
 | kenrontech-core.yaml | CML lab export with all 11 nodes, links and configs |
 | topology.png | Screenshot of the lab in CML |
 

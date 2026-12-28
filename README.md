@@ -9,7 +9,7 @@ I'm seeking NOC, network support and junior network engineering roles. Six Packe
 
 | Project | What I tested |
 | --- | --- |
-| [KenronTech core network (CML)](kenrontech-corp/07-core-network-build/) | Ran seven failover tests on Cisco IOS in CML. Losing a whole core switch cost 11 pings, but one dead bundle member cost 82 because LACP held it until its 90 s timeout. |
+| [KenronTech core network (CML)](kenrontech-corp/07-core-network-build/) | Ran seven failover tests on Cisco IOS in CML. Losing a whole core switch cost 11 pings, but one dead bundle member cost 82 because LACP held it until its 90 s timeout. A [retest with fast LACP](kenrontech-corp/07-core-network-build/lacp-rate-test.md) cut the loss from 80 of 150 pings to 2 of 150. |
 | [NetOps Toolkit](https://github.com/kenronblair/netops-toolkit) | The Python CLI separates invalid inventory records from VLAN, SSH and Telnet policy violations. 39 pytest cases cover file loading, validation and compliance checks. |
 | [EtherChannel and HSRP](tier-02-routing-redundancy/06-etherchannel-hsrp/) | Tested five failure scenarios. When Sales lost internet access but IT stayed online, I traced the outage to an active gateway that had lost its upstream route. |
 | [OSPF routing](tier-02-routing-redundancy/04-ospf-multirouter/) | Verified two equal-cost paths across a four-router ring, then tested how routing changed when a link failed and recovered. |
