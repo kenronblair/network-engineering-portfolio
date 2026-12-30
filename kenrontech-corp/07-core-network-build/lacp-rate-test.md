@@ -64,6 +64,17 @@ Po1                 Altn BLK 100       128.65   P2p
 Po2                 Root FWD 56        128.66   P2p
 ```
 
+## Rerun
+I ran both tests again later on Dec 28 while recording my screen. The failure was the same: shut `Gi1/0` on CSW-01 after seq 10 of a 150-ping run.
+
+| Measure | Normal LACP | Fast LACP |
+|---|---|---|
+| First run | 80 of 150 lost (53%) | 2 of 150 lost (1%) |
+| Rerun | 55 of 150 lost (36%) | 2 of 150 lost (1%) |
+| Missing sequence numbers in the rerun | 11 to 64, and 66 | 11 and 12 |
+
+The normal result changed by 25 pings between runs. The fast result stayed the same. Part of the normal result depends on when the last LACPDU arrived before the failure, because the 90 s timer starts there.
+
 ## Why fast LACP helped
 VLAN 10 moved to `Po2` in both runs. The difference was how long ASW-01 took to suspend the dead member.
 
@@ -83,7 +94,7 @@ Afterward, `show lacp internal` showed flags `FA` and state `bndl` on all eight 
 To roll back, use `no lacp rate fast` on the same range.
 
 ## Tradeoffs and limits
-- **One run per setting.** This is a small lab comparison, not a benchmark.
+- **Two runs per setting.** This is a small lab comparison, not a benchmark.
 - **One direction only.** The cores still use the slow timeout. If an access switch port fails and the core port stays up, the core can take up to 90 s to notice.
 - **Fast rate is less forgiving.** A switch that is too busy to send LACPDUs for 3 s can lose a healthy member.
 - **The lab makes this failure worse.** On physical links, losing the link normally takes both ends down, and the switch removes the member without waiting for LACP. Fast rate matters when a link dies but the port stays up, such as through a media converter.
